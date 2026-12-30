@@ -606,7 +606,7 @@
   <header>
     <div class="header-inner">
       <div>
-        <div class="brand-subtitle">New England Animals</div>
+        <div class="brand-subtitle">NEW ENGLAND ANIMALS</div>
         <h1 class="brand-title">Wild Stats</h1>
       </div>
       <div class="scoreboard" aria-label="Scoreboard">
@@ -702,7 +702,7 @@
   </main>
 
   <footer>
-    Stats represent typical adult wild averages across New England. Built for the New England Animals Weekly Roundup.
+    Stats represent typical adult wild averages across New England. Built by Dianna Carney for New England Animals.
   </footer>
 
   <!-- Non-blocking Copy Toast -->
@@ -1144,6 +1144,7 @@
     let lastPairSignature = "";
     let roundLocked = false;
     let lastFinalStreak = 0;
+    let lastStumpedSpecies = "";
 
     // DOM Elements
     const elCurrentStreak = document.getElementById("current-streak");
@@ -1354,6 +1355,7 @@
         btnRestart.style.display = "none";
       } else {
         lastFinalStreak = currentStreak;
+        lastStumpedSpecies = winningAnimal.name;
         elFeedbackEmoji.textContent = "🍂";
         elFeedbackStatus.textContent = "Not quite!";
         elFeedbackStatus.className = "feedback-status incorrect";
@@ -1385,10 +1387,27 @@
     }
 
     function shareResult() {
-      const streakIcons = lastFinalStreak >= 10 ? "🫎🦅🐋🔥" : lastFinalStreak >= 5 ? "🌲🦉🦭" : "🌲🦊";
-      const shareText = `Higher or Lower — New England Wildlife Edition ${streakIcons}\nI scored a streak of ${lastFinalStreak} (Best: ${bestStreak})!\nCan you beat my score?`;
+      const bestLabel = (lastFinalStreak > 0 && lastFinalStreak >= bestStreak)
+        ? "New Best! 🏆"
+        : `Best: ${bestStreak}`;
 
-      copyTextToClipboard(shareText);
+      const shareText = [
+        "Wild Stats | New England Animals 🌲🦉🦭",
+        `Streak: ${lastFinalStreak} (${bestLabel})`,
+        `Stumped by: ${lastStumpedSpecies || "New England wildlife"}`,
+        "Play Wild Stats & more: newenglandanimals.org/games"
+      ].join("\n");
+
+      if (navigator.share) {
+        navigator.share({
+          title: "Wild Stats — New England Animals",
+          text: shareText
+        }).catch(() => {
+          copyTextToClipboard(shareText);
+        });
+      } else {
+        copyTextToClipboard(shareText);
+      }
     }
 
     function copyTextToClipboard(text) {
