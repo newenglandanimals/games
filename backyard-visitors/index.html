@@ -22,6 +22,7 @@
       --slate-bg: #E8EFF5;
       --slate-text: #33526E;
       --gold-bg: #FDF3DF;
+      --gold-border: #E9CE9A;
       --gold-text: #8C5811;
       --warn-bg: #FDF0EC;
       --warn-border: #EBB5A3;
@@ -66,7 +67,7 @@
       background-color: var(--forest);
       border-bottom: 4px solid var(--terracotta);
       color: #FFFFFF;
-      padding: 14px 16px;
+      padding: 12px 14px;
       position: sticky;
       top: 0;
       z-index: 40;
@@ -79,7 +80,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -90,7 +91,7 @@
     }
 
     .eyebrow {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -99,7 +100,7 @@
 
     .game-title {
       font-family: var(--font-serif);
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 700;
       line-height: 1.15;
       color: #FFFFFF;
@@ -108,7 +109,30 @@
     .stat-pills {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+    }
+
+    .sound-btn {
+      width: 40px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .sound-btn:hover, .sound-btn:focus-visible {
+      background: rgba(255, 255, 255, 0.2);
+      outline: none;
+    }
+
+    .sound-btn:active {
+      transform: scale(0.94);
     }
 
     .stat-pill {
@@ -116,9 +140,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-width: 74px;
+      min-width: 68px;
       min-height: 44px;
-      padding: 5px 12px;
+      padding: 5px 10px;
       border-radius: 10px;
       text-align: center;
       transition: transform 0.15s ease, background-color 0.2s ease;
@@ -143,7 +167,7 @@
     }
 
     .stat-label {
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -152,9 +176,10 @@
     }
 
     .stat-value {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 800;
       line-height: 1.25;
+      white-space: nowrap;
     }
 
     /* ==========================================================================
@@ -163,10 +188,10 @@
     .main-container {
       max-width: 780px;
       margin: 0 auto;
-      padding: 16px 14px 36px;
+      padding: 14px 12px 36px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .card {
@@ -191,6 +216,7 @@
       justify-content: space-between;
       padding: 2px 6px 10px;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .phase-pill {
@@ -212,9 +238,9 @@
     }
 
     .stage-hint {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .yard-wrapper {
@@ -230,23 +256,69 @@
       display: block;
       width: 100%;
       height: auto;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .stage-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 6px 2px;
+      flex-wrap: wrap;
+    }
+
+    .spot-counter {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .btn-subtle {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--slate-bg);
+      color: var(--slate-text);
+      border: 1px solid #CFDDE8;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-subtle:hover {
+      background: #DCE7F0;
     }
 
     /* Sky & Dusk Transitions */
     .sky-dusk-layer,
     .stars-layer,
+    .window-night-glow,
     .dusk-tint-layer {
       opacity: 0;
       transition: opacity 1.1s ease-in-out;
     }
 
+    .day-clouds {
+      opacity: 0.78;
+      transition: opacity 1.1s ease-in-out;
+    }
+
+    #yard-svg.is-dusk .day-clouds {
+      opacity: 0;
+    }
+
     #yard-svg.is-dusk .sky-dusk-layer,
     #yard-svg.is-dusk .stars-layer,
-    #yard-svg.is-dusk .dusk-tint-layer {
+    #yard-svg.is-dusk .window-night-glow {
       opacity: 1;
     }
 
-    /* Floodlight Beams (Only visible at dusk when floodlights selected) */
+    #yard-svg.is-dusk .dusk-tint-layer {
+      opacity: 0.42;
+    }
+
+    /* Floodlight Beams */
     .floodlight-beams {
       opacity: 0;
       transition: opacity 0.8s ease-in-out;
@@ -309,9 +381,30 @@
       100% { opacity: 1; }
     }
 
-    /* Animal Stage Animations */
+    /* Tap-to-Spot Interactive Animal Tokens */
+    .visitor-pos {
+      /* Outer positioning wrapper: never apply CSS transform or animation here */
+    }
+
     .yard-animal {
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: center;
       animation: animalEnter 0.55s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+    }
+
+    .yard-animal:hover .visitor-hover-wrap {
+      transform: scale(1.08);
+    }
+
+    .visitor-hover-wrap {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.16s ease;
+    }
+
+    .yard-animal:focus {
+      outline: none;
     }
 
     @keyframes animalEnter {
@@ -319,16 +412,45 @@
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
+    .unspotted-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 1.6s ease-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.95; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+
+    .yard-animal.spotted .unspotted-ring,
+    .yard-animal.spotted .tap-badge {
+      display: none;
+    }
+
+    .sparkle-burst {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: burstAnim 0.65s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes burstAnim {
+      0% { transform: scale(0.3) rotate(0deg); opacity: 1; }
+      100% { transform: scale(1.8) rotate(35deg); opacity: 0; }
+    }
+
     .anim-flutter {
       animation: flutter 2.2s ease-in-out infinite;
     }
     @keyframes flutter {
       0%, 100% { transform: translate(0, 0) rotate(-3deg); }
-      50% { transform: translate(6px, -8px) rotate(4deg); }
+      50% { transform: translate(5px, -7px) rotate(4deg); }
     }
 
     .anim-bob {
-      animation: bob 2.8s ease-in-out infinite;
+      animation: bob 2.6s ease-in-out infinite;
     }
     @keyframes bob {
       0%, 100% { transform: translateY(0); }
@@ -339,7 +461,7 @@
       animation: fireflyGlow 1.9s ease-in-out infinite alternate;
     }
     @keyframes fireflyGlow {
-      0% { opacity: 0.25; transform: translate(0, 0); }
+      0% { opacity: 0.35; transform: translate(0, 0); }
       100% { opacity: 1; transform: translate(4px, -6px); }
     }
 
@@ -467,9 +589,9 @@
       gap: 8px;
       width: 100%;
       min-height: 48px;
-      padding: 12px 20px;
+      padding: 12px 18px;
       border-radius: var(--radius-md);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       transition: background-color 0.18s ease, transform 0.12s ease, opacity 0.18s ease;
       box-shadow: 0 4px 12px rgba(27, 59, 43, 0.16);
@@ -522,7 +644,7 @@
     }
 
     .btn-row .btn {
-      flex: 1 1 160px;
+      flex: 1 1 155px;
     }
 
     /* ==========================================================================
@@ -567,6 +689,17 @@
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
       background: #FCFBF8;
+      animation: cardSlideIn 0.35s ease-out forwards;
+    }
+
+    .visitor-card.secret-card {
+      background: linear-gradient(135deg, #FFFDF7 0%, #FDF3DF 100%);
+      border: 2px solid #D9A13B;
+    }
+
+    @keyframes cardSlideIn {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
     .visitor-art {
@@ -606,21 +739,33 @@
       display: inline-block;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 800;
       background: var(--gold-bg);
       color: var(--gold-text);
-      border: 1px solid #E9CE9A;
+      border: 1px solid var(--gold-border);
+    }
+
+    .warn-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 800;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
     }
 
     .new-pill {
       display: inline-block;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       font-size: 0.65rem;
       font-weight: 800;
-      background: var(--terracotta);
+      background: #D9981E;
       color: #FFFFFF;
+      letter-spacing: 0.04em;
     }
 
     .visitor-fact {
@@ -640,7 +785,7 @@
       text-align: center;
       padding: 18px 12px;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       background: #FAF8F3;
       border-radius: var(--radius-md);
       border: 1px dashed var(--border);
@@ -648,7 +793,7 @@
     }
 
     /* ==========================================================================
-       8. ARCHETYPE RESULTS CARD
+       8. ARCHETYPE RESULTS, NEIGHBOR QUOTE & TEASER HINT
        ========================================================================== */
     .archetype-card {
       background: linear-gradient(180deg, #FFFFFF 0%, #F7F4EC 100%);
@@ -678,41 +823,82 @@
       font-size: 0.92rem;
       color: var(--text-main);
       max-width: 520px;
+      margin: 0 auto 12px;
+    }
+
+    .neighbor-quote-box {
+      background: #FFFFFF;
+      border-left: 4px solid var(--terracotta);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 11px 14px;
       margin: 0 auto 14px;
+      max-width: 540px;
+      text-align: left;
+    }
+
+    .neighbor-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      margin-bottom: 2px;
+    }
+
+    .neighbor-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--text-main);
     }
 
     .archetype-stats {
       display: flex;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .mini-stat {
       background: #FFFFFF;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 14px;
-      min-width: 110px;
+      padding: 8px 12px;
+      min-width: 102px;
     }
 
     .mini-stat-num {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
       color: var(--forest);
     }
 
     .mini-stat-lbl {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--text-muted);
       letter-spacing: 0.05em;
     }
 
+    .teaser-hint-box {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-text);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      margin: 0 auto 16px;
+      max-width: 540px;
+      text-align: left;
+    }
+
     /* ==========================================================================
-       9. FIELD GUIDE MODAL
+       9. FIELD GUIDE & MISSIONS MODAL
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -723,7 +909,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
     }
 
     .modal-dialog {
@@ -751,7 +937,7 @@
 
     .modal-title {
       font-family: var(--font-serif);
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 700;
     }
 
@@ -769,6 +955,28 @@
 
     .modal-close:hover {
       background: rgba(255, 255, 255, 0.26);
+    }
+
+    .modal-tabs {
+      display: flex;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-tab-btn {
+      flex: 1;
+      padding: 12px 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 3px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .modal-tab-btn.active {
+      color: var(--forest);
+      border-bottom-color: var(--terracotta);
+      background: #FCFBF8;
     }
 
     .modal-body {
@@ -793,6 +1001,12 @@
       align-items: center;
       text-align: center;
       gap: 6px;
+    }
+
+    .guide-card.secret-bonus {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #FFFDF7 0%, #FDF3DF 100%);
+      border: 2px solid #D9A13B;
     }
 
     .guide-art {
@@ -822,6 +1036,59 @@
       font-size: 0.78rem;
       color: var(--text-muted);
       line-height: 1.4;
+    }
+
+    /* Missions List */
+    .missions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mission-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .mission-card.completed {
+      border-color: var(--forest);
+      background: #F2F7F4;
+    }
+
+    .mission-check {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+      border: 2px solid #C8C4B8;
+      color: transparent;
+    }
+
+    .mission-card.completed .mission-check {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .mission-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--forest);
+    }
+
+    .mission-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
     }
 
     .modal-footer {
@@ -875,10 +1142,9 @@
       margin-top: 8px;
     }
 
-    /* Responsive Tweaks */
     @media (min-width: 600px) {
       .game-title { font-size: 1.55rem; }
-      .items-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .items-grid { gap: 12px; }
       .card { padding: 20px; }
     }
   </style>
@@ -895,11 +1161,14 @@
         <h1 class="game-title">Backyard Visitors</h1>
       </div>
       <div class="stat-pills">
+        <button type="button" class="sound-btn" id="sound-toggle-btn" aria-label="Toggle Sound Effects" title="Toggle Sound">
+          🔊
+        </button>
         <div class="stat-pill stat-pill-sage" aria-live="polite">
           <span class="stat-label">ITEMS</span>
           <span class="stat-value" id="items-count-pill">0/5</span>
         </div>
-        <button type="button" class="stat-pill stat-pill-gold" id="open-guide-btn" aria-label="Open Backyard Field Guide">
+        <button type="button" class="stat-pill stat-pill-gold" id="open-guide-btn" aria-label="Open Backyard Field Guide and Missions">
           <span class="stat-label">FOUND</span>
           <span class="stat-value" id="found-count-pill">0/14</span>
         </button>
@@ -922,24 +1191,30 @@
       <div class="yard-wrapper">
         <svg id="yard-svg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrated New England backyard scene">
           <defs>
-            <!-- Afternoon Sky Gradient -->
             <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#5CA9E6" />
               <stop offset="65%" stop-color="#A6D8F5" />
               <stop offset="100%" stop-color="#DCEFF8" />
             </linearGradient>
-            <!-- Dusk Sky Gradient -->
             <linearGradient id="skyDusk" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#131936" />
-              <stop offset="55%" stop-color="#292D5C" />
-              <stop offset="100%" stop-color="#5C446E" />
+              <stop offset="0%" stop-color="#0E1730" />
+              <stop offset="55%" stop-color="#1E2B52" />
+              <stop offset="100%" stop-color="#363866" />
             </linearGradient>
-            <!-- Lawn Gradient -->
+            <radialGradient id="moonHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF7D6" stop-opacity="0.55" />
+              <stop offset="55%" stop-color="#E5E9FA" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#E5E9FA" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="windowGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF0A8" stop-opacity="0.95" />
+              <stop offset="70%" stop-color="#F8D97A" stop-opacity="0.88" />
+              <stop offset="100%" stop-color="#E6A94C" stop-opacity="0.8" />
+            </radialGradient>
             <linearGradient id="lawnGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#75A852" />
               <stop offset="100%" stop-color="#56853A" />
             </linearGradient>
-            <!-- Floodlight Beam Gradient -->
             <linearGradient id="beamGrad" x1="0" y1="0" x2="0.8" y2="1">
               <stop offset="0%" stop-color="#FFFDE0" stop-opacity="0.72" />
               <stop offset="60%" stop-color="#FFF9B8" stop-opacity="0.28" />
@@ -951,24 +1226,36 @@
           <rect width="800" height="310" fill="url(#skyDay)" />
           <rect class="sky-dusk-layer" width="800" height="310" fill="url(#skyDusk)" />
 
-          <!-- Soft Afternoon Clouds -->
-          <g fill="#FFFFFF" opacity="0.75">
+          <!-- Afternoon Clouds (fade out at dusk) -->
+          <g class="day-clouds" fill="#FFFFFF">
             <ellipse cx="290" cy="78" rx="46" ry="18" />
             <ellipse cx="322" cy="72" rx="34" ry="16" />
             <ellipse cx="520" cy="64" rx="52" ry="16" />
             <ellipse cx="555" cy="70" rx="32" ry="14" />
           </g>
 
-          <!-- Stars & Crescent Moon (Fade in at Dusk) -->
+          <!-- Moon with Soft Halo & 18 Twinkling Stars -->
           <g class="stars-layer">
+            <circle cx="598" cy="62" r="56" fill="url(#moonHalo)" />
             <path d="M585 45 A24 24 0 1 0 618 76 A19 19 0 1 1 585 45 Z" fill="#FDF3C0" />
-            <circle class="twinkle" cx="250" cy="48" r="2.2" fill="#FFF" />
-            <circle class="twinkle-delay" cx="340" cy="34" r="1.8" fill="#FFF" />
-            <circle class="twinkle" cx="430" cy="62" r="2.4" fill="#FFF" />
-            <circle class="twinkle-delay" cx="495" cy="30" r="2" fill="#FFF" />
-            <circle class="twinkle" cx="650" cy="44" r="2.2" fill="#FFF" />
-            <circle class="twinkle-delay" cx="295" cy="95" r="1.6" fill="#FFF" />
-            <circle class="twinkle" cx="465" cy="105" r="1.8" fill="#FFF" />
+            <circle class="twinkle" cx="215" cy="36" r="2.0" fill="#FFF" />
+            <circle class="twinkle-delay" cx="250" cy="62" r="2.2" fill="#FFF" />
+            <circle class="twinkle" cx="288" cy="28" r="1.6" fill="#FFF" />
+            <circle class="twinkle-delay" cx="325" cy="88" r="1.8" fill="#FFF" />
+            <circle class="twinkle" cx="352" cy="42" r="2.3" fill="#FFF" />
+            <circle class="twinkle-delay" cx="395" cy="26" r="1.5" fill="#FFF" />
+            <circle class="twinkle" cx="428" cy="66" r="2.4" fill="#FFF" />
+            <circle class="twinkle-delay" cx="462" cy="104" r="1.7" fill="#FFF" />
+            <circle class="twinkle" cx="488" cy="32" r="2.1" fill="#FFF" />
+            <circle class="twinkle-delay" cx="525" cy="74" r="1.6" fill="#FFF" />
+            <circle class="twinkle" cx="548" cy="24" r="1.9" fill="#FFF" />
+            <circle class="twinkle-delay" cx="565" cy="112" r="1.5" fill="#FFF" />
+            <circle class="twinkle" cx="648" cy="40" r="2.2" fill="#FFF" />
+            <circle class="twinkle-delay" cx="672" cy="82" r="1.7" fill="#FFF" />
+            <circle class="twinkle" cx="230" cy="118" r="1.5" fill="#FFF" />
+            <circle class="twinkle-delay" cx="378" cy="126" r="1.6" fill="#FFF" />
+            <circle class="twinkle" cx="496" cy="138" r="1.5" fill="#FFF" />
+            <circle class="twinkle-delay" cx="298" cy="145" r="1.4" fill="#FFF" />
           </g>
 
           <!-- LAYER 2: DISTANT NEW ENGLAND TREELINE -->
@@ -977,7 +1264,6 @@
 
           <!-- LAYER 3: LAWN -->
           <rect x="0" y="280" width="800" height="220" fill="url(#lawnGrad)" />
-          <!-- Subtle Lawn Tufts & Clover -->
           <g stroke="#4A7532" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.55">
             <path d="M260 360 Q263 350 268 358 M263 360 Q266 348 263 345" />
             <path d="M470 420 Q474 410 479 418 M474 420 Q476 408 473 405" />
@@ -992,7 +1278,6 @@
           <!-- LAYER 4: MOSSY NEW ENGLAND FIELDSTONE WALL -->
           <g id="stone-wall">
             <rect x="145" y="268" width="560" height="32" rx="6" fill="#7D7B74" />
-            <!-- Individual Fieldstones -->
             <ellipse cx="178" cy="283" rx="28" ry="13" fill="#9A978E" stroke="#62605A" stroke-width="1.5" />
             <ellipse cx="228" cy="286" rx="26" ry="12" fill="#8C8A82" stroke="#62605A" stroke-width="1.5" />
             <ellipse cx="280" cy="280" rx="30" ry="13" fill="#A5A299" stroke="#62605A" stroke-width="1.5" />
@@ -1003,28 +1288,24 @@
             <ellipse cx="552" cy="286" rx="27" ry="12" fill="#8D8B83" stroke="#62605A" stroke-width="1.5" />
             <ellipse cx="606" cy="282" rx="30" ry="13" fill="#9A978E" stroke="#62605A" stroke-width="1.5" />
             <ellipse cx="660" cy="286" rx="28" ry="12" fill="#8B8981" stroke="#62605A" stroke-width="1.5" />
-            <!-- Moss Patches -->
             <ellipse cx="205" cy="272" rx="16" ry="5" fill="#5D8A46" />
             <ellipse cx="362" cy="273" rx="20" ry="5" fill="#64914B" />
             <ellipse cx="526" cy="272" rx="18" ry="5" fill="#5A8744" />
             <ellipse cx="635" cy="274" rx="14" ry="4.5" fill="#64914B" />
           </g>
 
-          <!-- LAYER 5: MAPLE / OAK TREE EDGE (RIGHT) -->
+          <!-- LAYER 5: MAPLE / OAK TREE EDGE -->
           <g id="oak-tree">
-            <!-- Trunk & Branch -->
             <path d="M745 450 L745 160 L800 160 L800 450 Z" fill="#5E4332" />
             <path d="M748 235 Q690 215 645 228" stroke="#5E4332" stroke-width="14" fill="none" stroke-linecap="round" />
-            <!-- Layered Foliage -->
             <circle cx="765" cy="115" r="95" fill="#2A5438" />
             <circle cx="690" cy="140" r="68" fill="#356845" />
             <circle cx="745" cy="185" r="62" fill="#3F784E" />
             <circle cx="655" cy="185" r="46" fill="#4B8857" />
           </g>
 
-          <!-- LAYER 6: NEW ENGLAND CLAPBOARD PORCH EDGE (LEFT) -->
+          <!-- LAYER 6: NEW ENGLAND CLAPBOARD PORCH EDGE -->
           <g id="new-england-porch">
-            <!-- House Clapboard Wall -->
             <rect x="0" y="95" width="128" height="270" fill="#EAE6DC" stroke="#C7C1B5" stroke-width="1.5" />
             <g stroke="#D1CBC0" stroke-width="1.5">
               <line x1="0" y1="120" x2="128" y2="120" />
@@ -1036,17 +1317,18 @@
               <line x1="0" y1="270" x2="128" y2="270" />
               <line x1="0" y1="295" x2="128" y2="295" />
             </g>
-            <!-- Warm Window -->
             <rect x="26" y="152" width="58" height="72" rx="3" fill="#4C6D82" stroke="#FFFFFF" stroke-width="5" />
+            <!-- Warm cozy interior window glow at dusk -->
+            <g class="window-night-glow">
+              <rect x="20" y="146" width="70" height="84" rx="8" fill="#F8D97A" opacity="0.22" />
+              <rect x="28.5" y="154.5" width="53" height="67" rx="1.5" fill="url(#windowGlow)" />
+            </g>
             <line x1="55" y1="152" x2="55" y2="224" stroke="#FFFFFF" stroke-width="3" />
             <line x1="26" y1="188" x2="84" y2="188" stroke="#FFFFFF" stroke-width="3" />
-            <!-- Porch Roof Eaves -->
             <polygon points="0,78 168,122 162,135 0,98" fill="#1B3B2B" />
-            <!-- Porch Deck & Steps -->
             <rect x="0" y="348" width="166" height="22" fill="#8D7B6B" stroke="#6E5E50" stroke-width="1.5" />
             <rect x="0" y="370" width="178" height="18" fill="#7D6C5D" stroke="#615246" stroke-width="1.5" />
             <rect x="0" y="388" width="190" height="20" fill="#6E5E50" />
-            <!-- Porch Railing & Post -->
             <rect x="142" y="130" width="14" height="220" fill="#F5F3EE" stroke="#D1CBC0" stroke-width="1.5" />
             <rect x="0" y="294" width="150" height="8" fill="#F5F3EE" stroke="#D1CBC0" stroke-width="1" />
             <rect x="24" y="302" width="6" height="46" fill="#F5F3EE" />
@@ -1055,20 +1337,14 @@
             <rect x="108" y="302" width="6" height="46" fill="#F5F3EE" />
           </g>
 
-          <!-- ================================================================
-               LAYER 7: PLACEABLE BACKYARD ITEMS (10 DEDICATED SPOTS)
-               ================================================================ -->
-
-          <!-- 1. Native Milkweed -->
+          <!-- LAYER 7: PLACEABLE BACKYARD ITEMS -->
           <g id="item-milkweed" class="yard-item">
             <g class="sway-gentle">
               <path d="M270 398 Q265 365 268 338" stroke="#3D7A3A" stroke-width="4" fill="none" stroke-linecap="round" />
               <path d="M286 402 Q292 368 288 342" stroke="#3D7A3A" stroke-width="4" fill="none" stroke-linecap="round" />
               <path d="M302 396 Q308 370 306 348" stroke="#3D7A3A" stroke-width="3.5" fill="none" stroke-linecap="round" />
-              <!-- Leaves -->
               <ellipse cx="258" cy="372" rx="12" ry="5" transform="rotate(-25 258 372)" fill="#4D8E46" />
               <ellipse cx="298" cy="374" rx="12" ry="5" transform="rotate(22 298 374)" fill="#4D8E46" />
-              <!-- Pink/Orange Milkweed Umbels -->
               <circle cx="268" cy="336" r="10" fill="#E87A90" />
               <circle cx="264" cy="332" r="5" fill="#F4A2B2" />
               <circle cx="288" cy="340" r="11" fill="#E6683C" />
@@ -1077,36 +1353,27 @@
             </g>
           </g>
 
-          <!-- 2. Brush Pile & Fallen Logs -->
           <g id="item-brush_pile" class="yard-item">
             <ellipse cx="525" cy="322" rx="54" ry="16" fill="#466B30" opacity="0.5" />
-            <!-- Logs -->
             <rect x="478" y="302" width="76" height="16" rx="7" transform="rotate(-8 516 310)" fill="#6B4A35" stroke="#4D3323" stroke-width="1.5" />
             <rect x="492" y="310" width="80" height="15" rx="7" transform="rotate(6 532 317)" fill="#7D583F" stroke="#4D3323" stroke-width="1.5" />
             <circle cx="481" cy="314" r="7" fill="#B99473" stroke="#4D3323" stroke-width="1.5" />
-            <!-- Twigs -->
             <path d="M510 302 L538 282 M525 304 L558 290 M495 304 L474 288" stroke="#5A3C2A" stroke-width="3" stroke-linecap="round" />
           </g>
 
-          <!-- 3. Shallow Birdbath -->
           <g id="item-birdbath" class="yard-item">
             <ellipse cx="412" cy="405" rx="28" ry="8" fill="#466B30" opacity="0.45" />
-            <!-- Pedestal -->
             <path d="M398 403 L405 362 L419 362 L426 403 Z" fill="#C9C5BC" stroke="#8C887E" stroke-width="1.5" />
-            <!-- Basin -->
             <ellipse cx="412" cy="358" rx="34" ry="12" fill="#D8D4CB" stroke="#8C887E" stroke-width="1.5" />
             <ellipse cx="412" cy="356" rx="27" ry="8" fill="#6BB6DB" />
-            <!-- Rippling Water -->
             <ellipse class="ripple-ring" cx="412" cy="356" rx="12" ry="3.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" />
           </g>
 
-          <!-- 4. Highbush Blueberry Shrub -->
           <g id="item-blueberry" class="yard-item">
             <g class="sway-gentle">
               <circle cx="628" cy="336" r="32" fill="#2D6A3E" />
               <circle cx="655" cy="342" r="28" fill="#387D49" />
               <circle cx="606" cy="346" r="24" fill="#3F8A50" />
-              <!-- Blueberries -->
               <circle cx="618" cy="332" r="4" fill="#2D4C8A" />
               <circle cx="625" cy="338" r="4" fill="#3A5DA3" />
               <circle cx="648" cy="330" r="4" fill="#2D4C8A" />
@@ -1116,7 +1383,6 @@
             </g>
           </g>
 
-          <!-- 5. "Leave the Leaves" Corner -->
           <g id="item-leaves" class="yard-item">
             <ellipse cx="672" cy="436" rx="58" ry="18" fill="#A85828" />
             <ellipse cx="655" cy="430" rx="24" ry="10" transform="rotate(-12 655 430)" fill="#C46B2D" />
@@ -1126,47 +1392,48 @@
             <ellipse cx="704" cy="438" rx="18" ry="7" fill="#9E4822" />
           </g>
 
-          <!-- 6. Shallow Mud & Pebble Dish -->
           <g id="item-mud_dish" class="yard-item">
             <ellipse cx="332" cy="442" rx="30" ry="12" fill="#B0613B" stroke="#7A3E22" stroke-width="1.5" />
             <ellipse cx="332" cy="440" rx="24" ry="8.5" fill="#6E4F3A" />
-            <!-- Smooth Pebbles -->
             <ellipse cx="322" cy="439" rx="5" ry="3" fill="#B5B2A8" />
             <ellipse cx="336" cy="437" rx="6" ry="3.2" fill="#9E9B91" />
             <ellipse cx="344" cy="442" rx="4.5" ry="2.8" fill="#C7C4BA" />
           </g>
 
-          <!-- 7. Bird Feeder (in April) -->
           <g id="item-bird_feeder" class="yard-item">
-            <line x1="196" y1="126" x2="196" y2="188" stroke="#4D4A44" stroke-width="2" />
-            <polygon points="174,192 196,178 218,192" fill="#8C4A2B" />
-            <rect x="182" y="192" width="28" height="42" rx="3" fill="#EBD8A7" stroke="#8C4A2B" stroke-width="2" />
-            <rect x="176" y="232" width="40" height="7" rx="2" fill="#8C4A2B" />
-            <!-- Seeds inside -->
-            <circle cx="192" cy="216" r="2" fill="#3D362E" />
-            <circle cx="200" cy="222" r="2" fill="#3D362E" />
-            <circle cx="195" cy="226" r="2" fill="#3D362E" />
+            <!-- Sturdy dark wrought-iron bracket mounted to the right side of the white porch post (x=156) -->
+            <rect x="153" y="150" width="6" height="36" rx="1.5" fill="#2A2D30" />
+            <circle cx="156" cy="155" r="1.2" fill="#8C9298" />
+            <circle cx="156" cy="181" r="1.2" fill="#8C9298" />
+            <!-- Horizontal iron arm & curved hook tip -->
+            <path d="M156 158 L194 158 Q201 158 201 163 Q201 167 196 167 Q193 167 193 164" fill="none" stroke="#2A2D30" stroke-width="3.2" stroke-linecap="round" />
+            <!-- Angled support brace -->
+            <path d="M156 180 L182 158" stroke="#2A2D30" stroke-width="2.6" stroke-linecap="round" />
+            <!-- Hanging cord descending directly from hook tip (196, 166) to feeder roof peak (196, 185) -->
+            <line x1="196" y1="166" x2="196" y2="185" stroke="#4D4A44" stroke-width="2.2" />
+            <polygon points="174,198 196,184 218,198" fill="#8C4A2B" />
+            <rect x="182" y="198" width="28" height="42" rx="3" fill="#EBD8A7" stroke="#8C4A2B" stroke-width="2" />
+            <rect x="176" y="238" width="40" height="7" rx="2" fill="#8C4A2B" />
+            <circle cx="192" cy="222" r="2" fill="#3D362E" />
+            <circle cx="200" cy="228" r="2" fill="#3D362E" />
+            <circle cx="195" cy="232" r="2" fill="#3D362E" />
           </g>
 
-          <!-- 8. Bright Outdoor Floodlights -->
           <g id="item-floodlights" class="yard-item">
             <rect x="128" y="114" width="16" height="10" rx="2" fill="#3A3D40" />
             <ellipse cx="148" cy="116" rx="8" ry="5" transform="rotate(20 148 116)" fill="#DCE3E8" stroke="#3A3D40" stroke-width="1.5" />
             <ellipse cx="146" cy="126" rx="8" ry="5" transform="rotate(35 146 126)" fill="#DCE3E8" stroke="#3A3D40" stroke-width="1.5" />
           </g>
 
-          <!-- 9. Uncovered Trash Can -->
           <g id="item-trash_can" class="yard-item">
             <rect x="184" y="346" width="44" height="58" rx="4" fill="#6F7A82" stroke="#475057" stroke-width="1.8" />
             <line x1="196" y1="354" x2="196" y2="396" stroke="#576169" stroke-width="2" />
             <line x1="206" y1="354" x2="206" y2="396" stroke="#576169" stroke-width="2" />
             <line x1="216" y1="354" x2="216" y2="396" stroke="#576169" stroke-width="2" />
-            <!-- Overflowing Trash Bag -->
             <ellipse cx="206" cy="344" rx="20" ry="11" fill="#353B40" />
             <path d="M196 336 Q204 326 212 336" fill="#E8D8B0" />
           </g>
 
-          <!-- 10. Bowl of Pet Food Outside -->
           <g id="item-pet_food" class="yard-item">
             <path d="M114 352 L120 338 L152 338 L158 352 Z" fill="#C45127" stroke="#8C3515" stroke-width="1.5" />
             <ellipse cx="136" cy="338" rx="16" ry="5" fill="#7D4C2D" />
@@ -1175,17 +1442,24 @@
             <circle cx="143" cy="338" r="2.2" fill="#5E371E" />
           </g>
 
-          <!-- LAYER 8: VISITING ANIMALS CONTAINER (POPULATED DYNAMICALLY) -->
-          <g id="yard-animals-layer"></g>
-
-          <!-- LAYER 9: DUSK AMBIENT TINT & FLOODLIGHT WASHOUT -->
-          <rect class="dusk-tint-layer" width="800" height="500" fill="#141B38" opacity="0.24" pointer-events="none" />
+          <!-- LAYER 8: MOONLIGHT SHADING OVERLAY (ABOVE ITEMS, BELOW FLOODLIGHTS & ANIMALS) -->
+          <rect class="dusk-tint-layer" width="800" height="500" fill="#0B132B" pointer-events="none" />
           <g class="floodlight-beams">
             <polygon points="150,118 680,310 520,500 180,500" fill="url(#beamGrad)" />
             <polygon points="148,128 790,420 790,500 280,500" fill="url(#beamGrad)" />
             <circle cx="149" cy="120" r="14" fill="#FFFEE0" opacity="0.95" />
           </g>
+
+          <!-- LAYER 9: INTERACTIVE TAP-TO-SPOT ANIMALS & SPARKLE EFFECTS -->
+          <g id="yard-animals-layer"></g>
+          <g id="yard-effects-layer" pointer-events="none"></g>
         </svg>
+      </div>
+
+      <!-- Tap-to-Spot Counter & Reveal All Bar (Shown during Afternoon/Dusk) -->
+      <div class="stage-footer-bar hidden" id="stage-footer-bar">
+        <span class="spot-counter" id="spot-counter">Tap visitors in the yard to spot them (0/0)</span>
+        <button type="button" class="btn-subtle" id="reveal-all-btn">Reveal All Visitors</button>
       </div>
     </section>
 
@@ -1206,7 +1480,7 @@
     <!-- 3. REVEAL PHASE: AFTERNOON & DUSK VISITORS -->
     <section class="card hidden" id="reveal-section">
       <h2 class="section-heading" id="reveal-heading">Afternoon Visitors</h2>
-      <p class="section-sub" id="reveal-sub">Here’s who spotted your backyard in the afternoon sun.</p>
+      <p class="section-sub" id="reveal-sub">Tap each glowing visitor in your yard above to spot them and log them into your Field Guide.</p>
 
       <div id="warnings-container"></div>
       <div class="visitors-list" id="visitors-list"></div>
@@ -1218,11 +1492,16 @@
       </div>
     </section>
 
-    <!-- 4. END-OF-ROUND ARCHETYPE & SHARE CARD -->
+    <!-- 4. END-OF-ROUND ARCHETYPE, NEIGHBOR QUOTE & SHARE CARD -->
     <section class="card archetype-card hidden" id="archetype-section">
       <div class="archetype-eyebrow">YOUR BACKYARD ARCHETYPE</div>
       <h2 class="archetype-title" id="archetype-title">Balanced Backyard Sanctuary</h2>
       <p class="archetype-summary" id="archetype-summary"></p>
+
+      <div class="neighbor-quote-box">
+        <div class="neighbor-label">Over the Stone Wall</div>
+        <p class="neighbor-text" id="neighbor-quote-text"></p>
+      </div>
 
       <div class="archetype-stats">
         <div class="mini-stat">
@@ -1239,9 +1518,11 @@
         </div>
       </div>
 
+      <div class="teaser-hint-box" id="teaser-hint-box"></div>
+
       <div class="btn-row">
-        <button type="button" class="btn btn-terracotta" id="copy-result-btn">
-          📋 Copy Result
+        <button type="button" class="btn btn-terracotta" id="share-result-btn">
+          📤 Share Result
         </button>
         <button type="button" class="btn btn-outline" id="open-guide-end-btn">
           📖 Field Guide
@@ -1262,7 +1543,7 @@
   </footer>
 
   <!-- ========================================================================
-       BACKYARD FIELD GUIDE MODAL
+       BACKYARD FIELD GUIDE & MISSIONS MODAL
        ======================================================================== -->
   <div class="modal-backdrop hidden" id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
     <div class="modal-dialog">
@@ -1270,13 +1551,18 @@
         <h2 class="modal-title" id="guide-modal-title">Backyard Field Guide (<span id="modal-found-count">0/14</span>)</h2>
         <button type="button" class="modal-close" id="close-guide-btn" aria-label="Close Field Guide">&times;</button>
       </div>
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab-btn active" id="tab-guide-btn" role="tab" aria-selected="true">Field Guide</button>
+        <button type="button" class="modal-tab-btn" id="tab-missions-btn" role="tab" aria-selected="false">Backyard Missions (<span id="missions-count-lbl">0/5</span>)</button>
+      </div>
       <div class="modal-body">
         <div class="guide-grid" id="guide-grid"></div>
+        <div class="missions-list hidden" id="missions-list"></div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="reset-link" id="reset-guide-trigger">Reset Guide</button>
+        <button type="button" class="reset-link" id="reset-guide-trigger">Reset Progress</button>
         <div class="confirm-reset-box hidden" id="confirm-reset-box">
-          <span>Clear all progress?</span>
+          <span>Clear guide &amp; missions?</span>
           <button type="button" class="btn-xs btn-terracotta" id="confirm-reset-yes">Yes, Reset</button>
           <button type="button" class="btn-xs btn-outline" id="confirm-reset-no">Cancel</button>
         </div>
@@ -1286,14 +1572,75 @@
   </div>
 
   <!-- ========================================================================
-       GAME LOGIC (VANILLA JS)
+       GAME LOGIC (VANILLA JS + WEB AUDIO API)
        ======================================================================== -->
   <script>
     (function () {
       'use strict';
 
       /* ----------------------------------------------------------------------
-         1. DATA: 10 BACKYARD ITEMS
+         1. WEB AUDIO API SOUND ENGINE (ZERO EXTERNAL FILES)
+         ---------------------------------------------------------------------- */
+      let audioCtx = null;
+      let soundEnabled = true;
+
+      function ensureAudio() {
+        if (!soundEnabled) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTapSound(isRemove) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(isRemove ? 240 : 340, now);
+        osc.frequency.exponentialRampToValueAtTime(isRemove ? 150 : 210, now + 0.065);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.075);
+      }
+
+      function playDiscoveryChime(isNew, isSecret) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = isSecret
+          ? [523.25, 659.25, 783.99, 1046.5]
+          : isNew
+            ? [523.25, 659.25, 783.99]
+            : [440, 554.37];
+
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          const start = now + idx * 0.075;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.12, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.3);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         2. DATA: 10 BACKYARD ITEMS
          ---------------------------------------------------------------------- */
       const ITEMS = [
         {
@@ -1359,7 +1706,7 @@
       ];
 
       /* ----------------------------------------------------------------------
-         2. DATA: 14 NEW ENGLAND WILDLIFE SPECIES (WITH INLINE SVGS)
+         3. DATA: 14 CORE SPECIES + 1 SECRET 15TH SPECIES (BOBCAT)
          ---------------------------------------------------------------------- */
       const SPECIES = [
         {
@@ -1368,7 +1715,7 @@
           phase: 'afternoon',
           hint: 'Needs its native host plant plus a damp spot for mineral "puddling."',
           fact: 'Monarch caterpillars eat exclusively milkweed leaves, which store toxins that make the adult butterflies distasteful to birds. Adults also sip mineral-rich water from damp mud dishes to fuel their epic autumn migration.',
-          stagePos: { x: 278, y: 300, scale: 0.9, anim: 'anim-flutter' },
+          stagePos: { x: 250, y: 295, scale: 0.92, anim: 'anim-flutter' },
           svg: `<svg viewBox="0 0 64 64" width="54" height="54"><path d="M32 34 C18 14 4 20 8 34 C10 42 22 40 32 36" fill="#F27B21" stroke="#1E1E1E" stroke-width="2.5"/><path d="M32 34 C46 14 60 20 56 34 C54 42 42 40 32 36" fill="#F27B21" stroke="#1E1E1E" stroke-width="2.5"/><path d="M32 36 C20 38 14 50 22 52 C28 53 31 44 32 38" fill="#F79824" stroke="#1E1E1E" stroke-width="2.2"/><path d="M32 36 C44 38 50 50 42 52 C36 53 33 44 32 38" fill="#F79824" stroke="#1E1E1E" stroke-width="2.2"/><rect x="30" y="24" width="4" height="22" rx="2" fill="#1E1E1E"/><circle cx="13" cy="28" r="1.5" fill="#FFF"/><circle cx="51" cy="28" r="1.5" fill="#FFF"/></svg>`,
           check: (s) => s.has('milkweed') && s.has('mud_dish')
             ? { unlocked: true, synergy: 'Native Milkweed + Shallow Mud & Pebble Dish' }
@@ -1380,7 +1727,7 @@
           phase: 'afternoon',
           hint: 'Loves nectar-rich native blooms paired with fresh water or berry shrubs.',
           fact: 'The Ruby-throated Hummingbird is the only breeding hummingbird in New England, beating its wings over 50 times per second. It relies on tubular native flowers and shallow water baths to stay energized.',
-          stagePos: { x: 350, y: 295, scale: 0.85, anim: 'anim-flutter' },
+          stagePos: { x: 588, y: 270, scale: 0.88, anim: 'anim-flutter' },
           svg: `<svg viewBox="0 0 64 64" width="54" height="54"><path d="M22 36 Q32 22 46 30 Q36 44 22 36 Z" fill="#2E8B57"/><circle cx="42" cy="28" r="7" fill="#2E8B57"/><path d="M44 31 Q47 35 41 35 Z" fill="#D92B2B"/><line x1="48" y1="27" x2="60" y2="25" stroke="#222" stroke-width="2" stroke-linecap="round"/><path d="M32 28 Q22 10 14 18 Q20 28 30 30" fill="#70A88A" opacity="0.85"/><circle cx="44" cy="26" r="1.4" fill="#111"/></svg>`,
           check: (s) => {
             if (s.has('milkweed') && s.has('blueberry')) {
@@ -1398,7 +1745,7 @@
           phase: 'afternoon',
           hint: 'Any flowering native plant or berry shrub will bring this fuzzy pollinator.',
           fact: 'New England’s native bumblebees perform "buzz pollination," vibrating their flight muscles to shake pollen loose from blueberry blossoms. Unlike honeybees, they fly even in cool, drizzly spring weather.',
-          stagePos: { x: 318, y: 332, scale: 0.72, anim: 'anim-flutter' },
+          stagePos: { x: 308, y: 342, scale: 0.8, anim: 'anim-flutter' },
           svg: `<svg viewBox="0 0 64 64" width="54" height="54"><ellipse cx="28" cy="22" rx="10" ry="6" transform="rotate(-20 28 22)" fill="#E3F2FD" stroke="#90A4AE" stroke-width="1.5"/><ellipse cx="38" cy="22" rx="9" ry="5.5" transform="rotate(20 38 22)" fill="#E3F2FD" stroke="#90A4AE" stroke-width="1.5"/><ellipse cx="32" cy="36" rx="16" ry="12" fill="#F4C430" stroke="#1E1E1E" stroke-width="2"/><path d="M26 25 V47 M34 25 V47" stroke="#1E1E1E" stroke-width="4.5"/><circle cx="19" cy="34" r="2" fill="#1E1E1E"/></svg>`,
           check: (s) => (s.has('milkweed') || s.has('blueberry')) ? { unlocked: true } : { unlocked: false }
         },
@@ -1408,7 +1755,7 @@
           phase: 'afternoon',
           hint: 'Scampers around fallen logs, stone walls, or spilled birdseed.',
           fact: 'Eastern Chipmunks dig elaborate underground burrows near stone walls and brush piles, storing up to a gallon of acorns and seeds for winter. Their stretchy cheek pouches can expand to nearly the size of their head.',
-          stagePos: { x: 465, y: 300, scale: 0.8, anim: 'anim-bob' },
+          stagePos: { x: 422, y: 238, scale: 0.85, anim: 'anim-bob' },
           svg: `<svg viewBox="0 0 64 64" width="54" height="54"><path d="M16 42 Q8 26 18 22" stroke="#9E5B2D" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="40" rx="15" ry="11" fill="#B86F38"/><circle cx="44" cy="30" r="8" fill="#B86F38"/><ellipse cx="42" cy="22" rx="3" ry="4" fill="#9E5B2D"/><path d="M22 36 Q32 32 40 36" stroke="#3B2314" stroke-width="2.5" fill="none"/><path d="M22 39 Q32 36 40 39" stroke="#F5E6D3" stroke-width="2" fill="none"/><circle cx="46" cy="28" r="1.8" fill="#111"/></svg>`,
           check: (s) => (s.has('brush_pile') || s.has('bird_feeder')) ? { unlocked: true } : { unlocked: false }
         },
@@ -1418,7 +1765,7 @@
           phase: 'afternoon',
           hint: 'Loves splashing in shallow water or foraging for worms in leaf litter.',
           fact: 'Though famous as a sign of spring, many American Robins actually spend the entire winter in New England’s wooded swamps and berry thickets. In warmer months, they listen and look for earthworms beneath damp leaf litter.',
-          stagePos: { x: 400, y: 325, scale: 0.82, anim: 'anim-bob' },
+          stagePos: { x: 386, y: 306, scale: 0.88, anim: 'anim-bob' },
           svg: `<svg viewBox="0 0 64 64" width="54" height="54"><ellipse cx="32" cy="38" rx="16" ry="11" fill="#5A636B"/><path d="M22 40 Q32 50 44 40 Q42 32 30 34 Z" fill="#D45B2A"/><circle cx="44" cy="26" r="8" fill="#3B4248"/><polygon points="51,25 58,27 51,29" fill="#F2B705"/><circle cx="46" cy="25" r="1.6" fill="#FFF"/><circle cx="46" cy="25" r="0.8" fill="#111"/></svg>`,
           check: (s) => (s.has('birdbath') || s.has('leaves')) ? { unlocked: true } : { unlocked: false }
         },
@@ -1426,9 +1773,9 @@
           id: 'box_turtle',
           name: 'Eastern Box Turtle',
           phase: 'afternoon',
-          hint: 'A rare, shy reptile that needs both woody shelter and a shallow soak.',
+          hint: 'Something with a shell loves a shady brush pile near shallow water.',
           fact: 'Eastern Box Turtles are a species of special concern in southern New England and can live over 50 years in the same small home range. They depend on shady brush piles to stay cool and shallow water to hydrate.',
-          stagePos: { x: 446, y: 382, scale: 0.85, anim: 'anim-bob' },
+          stagePos: { x: 454, y: 386, scale: 0.9, anim: 'anim-bob' },
           svg: `<svg viewBox="0 0 64 64" width="54" height="54"><path d="M14 44 C14 22 50 22 50 44 Z" fill="#4A3828" stroke="#2B1F15" stroke-width="2"/><circle cx="24" cy="35" r="4" fill="#E8A52C"/><circle cx="34" cy="32" r="4.5" fill="#E8A52C"/><circle cx="42" cy="37" r="3.5" fill="#E8A52C"/><circle cx="54" cy="40" r="5.5" fill="#6D7A45"/><circle cx="56" cy="39" r="1.3" fill="#111"/><rect x="18" y="44" width="6" height="6" rx="2" fill="#6D7A45"/><rect x="40" y="44" width="6" height="6" rx="2" fill="#6D7A45"/></svg>`,
           check: (s) => (s.has('brush_pile') && s.has('birdbath'))
             ? { unlocked: true, synergy: 'Brush Pile & Fallen Logs + Shallow Birdbath' }
@@ -1440,7 +1787,7 @@
           phase: 'afternoon',
           hint: 'Nibbles near berry shrubs and hides quickly in brush piles.',
           fact: 'Eastern Cottontails rely on dense brush piles and low shrubs to escape hawks and foxes in New England backyards. When startled, they freeze motionless before bolting in a zigzag pattern.',
-          stagePos: { x: 562, y: 356, scale: 0.86, anim: 'anim-bob' },
+          stagePos: { x: 548, y: 372, scale: 0.9, anim: 'anim-bob' },
           svg: `<svg viewBox="0 0 64 64" width="54" height="54"><circle cx="15" cy="42" r="5.5" fill="#FFFFFF"/><ellipse cx="32" cy="40" rx="15" ry="11" fill="#A68B72"/><circle cx="44" cy="30" r="8.5" fill="#A68B72"/><ellipse cx="40" cy="17" rx="3.5" ry="9" transform="rotate(-12 40 17)" fill="#A68B72"/><ellipse cx="46" cy="17" rx="3.5" ry="9" transform="rotate(8 46 17)" fill="#A68B72"/><circle cx="47" cy="29" r="1.8" fill="#111"/></svg>`,
           check: (s) => (s.has('brush_pile') || s.has('blueberry')) ? { unlocked: true } : { unlocked: false }
         },
@@ -1450,7 +1797,7 @@
           phase: 'dusk',
           hint: 'Overwinter in fallen leaves—and need a genuinely dark night sky to flash.',
           fact: 'Firefly larvae spend one to two years living inside damp fallen leaves and rotting logs before emerging as glowing adults in summer. Bright outdoor floodlights drown out their bioluminescent mating signals.',
-          stagePos: { x: 635, y: 370, scale: 1, anim: 'anim-firefly' },
+          stagePos: { x: 636, y: 372, scale: 1.05, anim: 'anim-firefly' },
           svg: `<svg viewBox="0 0 64 64" width="54" height="54"><circle cx="22" cy="26" r="9" fill="#FDE047" opacity="0.45"/><circle cx="22" cy="26" r="4" fill="#FEF08A"/><circle cx="42" cy="38" r="11" fill="#FDE047" opacity="0.5"/><circle cx="42" cy="38" r="4.5" fill="#FEF08A"/><circle cx="34" cy="18" r="6" fill="#FDE047" opacity="0.4"/><circle cx="34" cy="18" r="2.5" fill="#FEF08A"/></svg>`,
           check: (s) => {
             if (s.has('leaves') && !s.has('floodlights')) return { unlocked: true };
@@ -1464,7 +1811,7 @@
           phase: 'dusk',
           hint: 'Hunts silently near woody cover—only if the yard isn’t flooded with artificial light.',
           fact: 'Famous for its "Who cooks for you?" call, the Barred Owl is New England’s most common woodland owl. Its serrated wing feathers allow near-silent flight, but harsh outdoor floodlights disrupt its night vision.',
-          stagePos: { x: 650, y: 175, scale: 0.95, anim: 'anim-bob' },
+          stagePos: { x: 658, y: 158, scale: 0.98, anim: 'anim-bob' },
           svg: `<svg viewBox="0 0 64 64" width="54" height="54"><ellipse cx="32" cy="38" rx="14" ry="17" fill="#8C7A6B"/><circle cx="32" cy="22" r="12" fill="#9E8B7B"/><circle cx="27" cy="21" r="4.5" fill="#EDE4D8"/><circle cx="37" cy="21" r="4.5" fill="#EDE4D8"/><circle cx="27" cy="21" r="2.2" fill="#1A1A1A"/><circle cx="37" cy="21" r="2.2" fill="#1A1A1A"/><polygon points="30,24 34,24 32,29" fill="#E3B341"/><path d="M24 38 H40 M23 44 H41" stroke="#4D4036" stroke-width="2"/></svg>`,
           check: (s) => {
             if (s.has('brush_pile') && !s.has('floodlights')) {
@@ -1482,7 +1829,7 @@
           phase: 'dusk',
           hint: 'Wanders through leaf piles at night—or sniffs out leftover pet food.',
           fact: 'As North America’s only marsupial, the Virginia Opossum is a gentle nocturnal nomad that helps clean up fallen fruit, slugs, and ticks. It has a remarkably low body temperature that makes it naturally resistant to rabies.',
-          stagePos: { x: 575, y: 405, scale: 0.88, anim: 'anim-bob' },
+          stagePos: { x: 550, y: 416, scale: 0.92, anim: 'anim-bob' },
           svg: `<svg viewBox="0 0 64 64" width="54" height="54"><path d="M12 42 Q4 36 10 30" stroke="#E8B4B8" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="40" rx="16" ry="11" fill="#8C8C8C"/><polygon points="40,32 56,38 42,44" fill="#F2F2F2"/><circle cx="56" cy="38" r="2.2" fill="#E89AA0"/><circle cx="42" cy="29" r="4" fill="#333"/><circle cx="47" cy="36" r="1.8" fill="#111"/></svg>`,
           check: (s) => (s.has('leaves') || s.has('pet_food')) ? { unlocked: true } : { unlocked: false }
         },
@@ -1492,7 +1839,7 @@
           phase: 'dusk',
           hint: 'A clever twilight visitor drawn to brushy cover and sweet wild berries.',
           fact: 'Red Foxes are omnivores that love New England blueberries just as much as meadow voles. They can hear a rodent moving beneath snow or leaf litter from over 100 feet away.',
-          stagePos: { x: 525, y: 345, scale: 0.95, anim: 'anim-bob' },
+          stagePos: { x: 486, y: 326, scale: 0.96, anim: 'anim-bob' },
           svg: `<svg viewBox="0 0 64 64" width="54" height="54"><path d="M14 42 Q6 32 18 28 Q24 34 22 44 Z" fill="#D95B26"/><circle cx="13" cy="31" r="4" fill="#FFF"/><ellipse cx="32" cy="40" rx="14" ry="10" fill="#D95B26"/><polygon points="40,26 55,34 42,40" fill="#D95B26"/><polygon points="40,26 44,16 48,27" fill="#D95B26"/><polygon points="44,36 55,34 46,40" fill="#FFF"/><circle cx="55" cy="34" r="2" fill="#111"/><circle cx="46" cy="32" r="1.6" fill="#111"/></svg>`,
           check: (s) => (s.has('brush_pile') && s.has('blueberry'))
             ? { unlocked: true, synergy: 'Brush Pile & Fallen Logs + Highbush Blueberry Shrub' }
@@ -1504,7 +1851,7 @@
           phase: 'dusk',
           hint: 'Can’t resist an uncovered trash can or an outdoor bowl of kibble.',
           fact: 'Raccoons have hyper-sensitive front paws packed with nerve endings, allowing them to unlatch bins and identify food in total darkness. Securing trash and feeding pets indoors keeps them wild and healthy.',
-          stagePos: { x: 222, y: 365, scale: 0.9, anim: 'anim-bob' },
+          stagePos: { x: 212, y: 358, scale: 0.92, anim: 'anim-bob' },
           svg: `<svg viewBox="0 0 64 64" width="54" height="54"><ellipse cx="30" cy="42" rx="15" ry="11" fill="#7D8085"/><circle cx="44" cy="30" r="10" fill="#92959B"/><rect x="36" y="27" width="16" height="6" rx="3" fill="#222"/><circle cx="41" cy="30" r="1.6" fill="#FFF"/><circle cx="48" cy="30" r="1.6" fill="#FFF"/><circle cx="52" cy="34" r="2.2" fill="#111"/></svg>`,
           check: (s) => (s.has('trash_can') || s.has('pet_food')) ? { unlocked: true, warning: true } : { unlocked: false }
         },
@@ -1512,11 +1859,11 @@
           id: 'skunk',
           name: 'Striped Skunk',
           phase: 'dusk',
-          hint: 'Attracted to outdoor pet bowls, or trash paired with cozy leaf piles.',
+          hint: 'Attracted to outdoor pet bowls, or cozy leaf piles at night.',
           fact: 'Striped Skunks are nocturnal insect-eaters that happily dig up lawn grubs, but outdoor pet food is an irresistible shortcut. They always give a polite foot-stomping warning before spraying.',
-          stagePos: { x: 145, y: 392, scale: 0.88, anim: 'anim-bob' },
+          stagePos: { x: 318, y: 404, scale: 0.9, anim: 'anim-bob' },
           svg: `<svg viewBox="0 0 64 64" width="54" height="54"><path d="M18 40 Q8 16 24 14 Q30 22 24 38 Z" fill="#1E1E1E"/><path d="M18 36 Q14 20 23 17" stroke="#FFF" stroke-width="3.5" fill="none"/><ellipse cx="34" cy="42" rx="14" ry="10" fill="#1E1E1E"/><path d="M24 36 Q34 32 44 36" stroke="#FFF" stroke-width="3.5" fill="none"/><circle cx="46" cy="36" r="6.5" fill="#1E1E1E"/><circle cx="49" cy="35" r="1.4" fill="#FFF"/></svg>`,
-          check: (s) => (s.has('pet_food') || (s.has('trash_can') && s.has('leaves'))) ? { unlocked: true, warning: true } : { unlocked: false }
+          check: (s) => (s.has('pet_food') || s.has('leaves')) ? { unlocked: true, warning: s.has('pet_food') } : { unlocked: false }
         },
         {
           id: 'black_bear',
@@ -1524,19 +1871,60 @@
           phase: 'dusk',
           hint: 'Wakes up hungry in April—bird feeders and uncovered trash are prime targets!',
           fact: 'Black Bears emerge from winter dens in early spring with a sense of smell seven times stronger than a bloodhound’s. New England wildlife agencies urge residents to take down bird feeders by April 1 to prevent bear conflicts.',
-          stagePos: { x: 245, y: 270, scale: 1.25, anim: 'anim-bob' },
+          stagePos: { x: 216, y: 248, scale: 1.18, anim: 'anim-bob' },
           svg: `<svg viewBox="0 0 64 64" width="54" height="54"><ellipse cx="30" cy="40" rx="18" ry="14" fill="#232528"/><circle cx="44" cy="28" r="11" fill="#232528"/><circle cx="37" cy="19" r="4" fill="#232528"/><circle cx="49" cy="19" r="4" fill="#232528"/><ellipse cx="50" cy="31" rx="6" ry="4.5" fill="#9E7E63"/><circle cx="54" cy="30" r="2.2" fill="#111"/><circle cx="46" cy="25" r="1.6" fill="#FFF"/></svg>`,
           check: (s) => (s.has('bird_feeder') || s.has('trash_can')) ? { unlocked: true, warning: true } : { unlocked: false }
+        },
+        /* SECRET 15TH SPECIES */
+        {
+          id: 'bobcat',
+          name: 'Bobcat',
+          phase: 'dusk',
+          secret: true,
+          hint: 'Rumored to prowl the stone wall at dusk when the yard is wild, dark, and completely free of chaos.',
+          fact: 'Secret 15th Species! Elusive and silent, Bobcats have made a remarkable comeback across New England’s wooded suburbs, slipping along mossy stone walls at twilight. They thrive where natural brush, berries, and dark skies remain undisturbed.',
+          stagePos: { x: 352, y: 226, scale: 1.02, anim: 'anim-bob' },
+          svg: `<svg viewBox="0 0 64 64" width="54" height="54"><ellipse cx="29" cy="40" rx="15" ry="10" fill="#B5895A"/><path d="M14 38 L10 32" stroke="#B5895A" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="28" r="9.5" fill="#C49A6C"/><polygon points="38,20 40,12 44,19" fill="#B5895A"/><polygon points="46,19 50,12 52,20" fill="#B5895A"/><path d="M39 13 L40 10 M50 13 L51 10" stroke="#1E1E1E" stroke-width="2"/><circle cx="24" cy="38" r="1.6" fill="#5E4125"/><circle cx="30" cy="42" r="1.6" fill="#5E4125"/><circle cx="34" cy="36" r="1.6" fill="#5E4125"/><circle cx="42" cy="27" r="1.6" fill="#111"/><circle cx="48" cy="27" r="1.6" fill="#111"/><polygon points="44,30 47,30 45.5,32" fill="#D97B7B"/></svg>`,
+          check: (s) => (
+            s.has('brush_pile') &&
+            s.has('blueberry') &&
+            s.has('leaves') &&
+            !s.has('floodlights') &&
+            !s.has('trash_can') &&
+            !s.has('pet_food')
+          )
+            ? { unlocked: true, synergy: 'Brush Pile + Blueberry Shrub + Leave the Leaves (Dark & Wild!)' }
+            : { unlocked: false }
         }
       ];
 
+      const CORE_SPECIES = SPECIES.filter((sp) => !sp.secret);
+      const SECRET_SPECIES = SPECIES.find((sp) => sp.secret);
+
       /* ----------------------------------------------------------------------
-         3. STATE & STORAGE
+         4. DATA: 5 BACKYARD MISSIONS
          ---------------------------------------------------------------------- */
-      const STORAGE_KEY = 'nea_backyard_found_v1';
+      const MISSIONS = [
+        { id: 'wildlife_magnet', title: 'Wildlife Magnet', desc: 'Host 7 or more species in a single round.' },
+        { id: 'bear_alert', title: 'Bear Alert', desc: 'Trigger a Black Bear visit to your porch.' },
+        { id: 'dark_sky', title: 'Dark Sky Champion', desc: 'Keep the night sky dark and host Fireflies or a Barred Owl.' },
+        { id: 'secret_keeper', title: 'Secret Keeper', desc: 'Discover the hidden 15th New England visitor.' },
+        { id: 'master_naturalist', title: 'Master Naturalist', desc: 'Discover all 14 core species in your Field Guide.' }
+      ];
+
+      /* ----------------------------------------------------------------------
+         5. STATE & LOCALSTORAGE
+         ---------------------------------------------------------------------- */
+      const STORAGE_FOUND_KEY = 'nea_backyard_visitors_found';
+      const STORAGE_MISSIONS_KEY = 'nea_backyard_visitors_missions';
+
       let selectedItems = new Set();
-      let foundSpecies = new Set(loadFoundSpecies());
+      let foundSpecies = new Set(loadArray(STORAGE_FOUND_KEY));
+      let unlockedMissions = new Set(loadArray(STORAGE_MISSIONS_KEY));
       let currentPhase = 'build'; // 'build' | 'afternoon' | 'dusk'
+      let spottedInPhase = new Set();
+      let lastArchetype = null;
+
       let roundResults = {
         afternoon: [],
         dusk: [],
@@ -1545,9 +1933,9 @@
         newlyDiscovered: new Set()
       };
 
-      function loadFoundSpecies() {
+      function loadArray(key) {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(key);
           const parsed = raw ? JSON.parse(raw) : [];
           return Array.isArray(parsed) ? parsed : [];
         } catch (e) {
@@ -1555,24 +1943,46 @@
         }
       }
 
-      function saveFoundSpecies() {
+      function saveProgress() {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify([...foundSpecies]));
+          localStorage.setItem(STORAGE_FOUND_KEY, JSON.stringify([...foundSpecies]));
+          localStorage.setItem(STORAGE_MISSIONS_KEY, JSON.stringify([...unlockedMissions]));
         } catch (e) {
-          // Ignore storage quota/privacy errors
+          // Ignore storage errors
         }
       }
 
+      function getCoreFoundCount() {
+        return CORE_SPECIES.filter((sp) => foundSpecies.has(sp.id)).length;
+      }
+
+      function hasSecretFound() {
+        return foundSpecies.has(SECRET_SPECIES.id);
+      }
+
+      function formatFoundBadge() {
+        const core = getCoreFoundCount();
+        if (hasSecretFound()) {
+          return core === 14 ? '15/14' : `${core}/14 ★`;
+        }
+        return `${core}/14`;
+      }
+
       /* ----------------------------------------------------------------------
-         4. DOM REFERENCES
+         6. DOM REFERENCES
          ---------------------------------------------------------------------- */
       const yardSvg = document.getElementById('yard-svg');
       const animalsLayer = document.getElementById('yard-animals-layer');
+      const effectsLayer = document.getElementById('yard-effects-layer');
       const itemsGrid = document.getElementById('items-grid');
+      const soundToggleBtn = document.getElementById('sound-toggle-btn');
       const itemsCountPill = document.getElementById('items-count-pill');
       const foundCountPill = document.getElementById('found-count-pill');
       const phasePill = document.getElementById('phase-pill');
       const stageHint = document.getElementById('stage-hint');
+      const stageFooterBar = document.getElementById('stage-footer-bar');
+      const spotCounter = document.getElementById('spot-counter');
+      const revealAllBtn = document.getElementById('reveal-all-btn');
       const startRevealBtn = document.getElementById('start-reveal-btn');
       const builderSection = document.getElementById('builder-section');
       const revealSection = document.getElementById('reveal-section');
@@ -1585,16 +1995,22 @@
       const archetypeSection = document.getElementById('archetype-section');
       const archetypeTitle = document.getElementById('archetype-title');
       const archetypeSummary = document.getElementById('archetype-summary');
+      const neighborQuoteText = document.getElementById('neighbor-quote-text');
       const statRoundSpecies = document.getElementById('stat-round-species');
       const statRoundSynergies = document.getElementById('stat-round-synergies');
       const statTotalGuide = document.getElementById('stat-total-guide');
-      const copyResultBtn = document.getElementById('copy-result-btn');
+      const teaserHintBox = document.getElementById('teaser-hint-box');
+      const shareResultBtn = document.getElementById('share-result-btn');
       const rebuildBtn = document.getElementById('rebuild-btn');
 
       // Modal elements
       const guideModal = document.getElementById('guide-modal');
       const guideGrid = document.getElementById('guide-grid');
+      const missionsList = document.getElementById('missions-list');
       const modalFoundCount = document.getElementById('modal-found-count');
+      const missionsCountLbl = document.getElementById('missions-count-lbl');
+      const tabGuideBtn = document.getElementById('tab-guide-btn');
+      const tabMissionsBtn = document.getElementById('tab-missions-btn');
       const openGuideBtn = document.getElementById('open-guide-btn');
       const openGuideEndBtn = document.getElementById('open-guide-end-btn');
       const closeGuideBtn = document.getElementById('close-guide-btn');
@@ -1605,7 +2021,7 @@
       const confirmResetNo = document.getElementById('confirm-reset-no');
 
       /* ----------------------------------------------------------------------
-         5. RENDER ITEM PICKER & SYNC BACKYARD STAGE
+         7. RENDER ITEM PICKER & SYNC BACKYARD STAGE
          ---------------------------------------------------------------------- */
       function renderItemGrid() {
         itemsGrid.innerHTML = '';
@@ -1635,9 +2051,11 @@
         if (currentPhase !== 'build') return;
         if (selectedItems.has(id)) {
           selectedItems.delete(id);
+          playTapSound(true);
         } else {
           if (selectedItems.size >= 5) return;
           selectedItems.add(id);
+          playTapSound(false);
         }
         syncYardItems();
         renderItemGrid();
@@ -1647,18 +2065,14 @@
         ITEMS.forEach((item) => {
           const el = document.getElementById('item-' + item.id);
           if (!el) return;
-          if (selectedItems.has(item.id)) {
-            el.classList.add('visible');
-          } else {
-            el.classList.remove('visible');
-          }
+          el.classList.toggle('visible', selectedItems.has(item.id));
         });
         yardSvg.classList.toggle('has-floodlights', selectedItems.has('floodlights'));
       }
 
       function updateHeaderStats() {
         itemsCountPill.textContent = `${selectedItems.size}/5`;
-        foundCountPill.textContent = `${foundSpecies.size}/${SPECIES.length}`;
+        foundCountPill.textContent = formatFoundBadge();
       }
 
       function updateBuildButton() {
@@ -1673,7 +2087,7 @@
       }
 
       /* ----------------------------------------------------------------------
-         6. EVALUATE SPECIES, SYNERGIES & VETOES
+         8. EVALUATE SPECIES, SYNERGIES, VETOES & MISSIONS
          ---------------------------------------------------------------------- */
       function evaluateYard() {
         roundResults = {
@@ -1703,63 +2117,186 @@
         });
       }
 
-      function placeAnimalsInStage(entries) {
-        entries.forEach((entry) => {
-          const sp = entry.species;
-          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-          g.setAttribute('transform', `translate(${sp.stagePos.x}, ${sp.stagePos.y}) scale(${sp.stagePos.scale})`);
-          g.classList.add('yard-animal');
-          // Wrap inner svg content for subtle animation
-          const inner = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-          inner.classList.add(sp.stagePos.anim);
-          inner.innerHTML = sp.svg;
-          g.appendChild(inner);
-          animalsLayer.appendChild(g);
-        });
-      }
-
-      function renderVisitorCards(entries) {
-        visitorsList.innerHTML = '';
-        if (entries.length === 0) {
-          visitorsList.innerHTML = `<div class="empty-phase-msg">Quiet out here! None of the ${currentPhase === 'afternoon' ? 'daytime' : 'nocturnal'} species were tempted by this setup.</div>`;
-          return;
+      function checkMissions() {
+        const totalRound = roundResults.afternoon.length + roundResults.dusk.length;
+        if (totalRound >= 7) unlockedMissions.add('wildlife_magnet');
+        if (roundResults.dusk.some((e) => e.species.id === 'black_bear')) unlockedMissions.add('bear_alert');
+        if (!selectedItems.has('floodlights') && roundResults.dusk.some((e) => e.species.id === 'fireflies' || e.species.id === 'barred_owl')) {
+          unlockedMissions.add('dark_sky');
         }
-
-        entries.forEach((entry) => {
-          const sp = entry.species;
-          const isNew = roundResults.newlyDiscovered.has(sp.id);
-          const phaseTag = sp.phase === 'afternoon' ? '☀️ Afternoon Visitor' : '🌙 Dusk Visitor';
-          const card = document.createElement('article');
-          card.className = 'visitor-card';
-          card.innerHTML = `
-            <div class="visitor-art">${sp.svg}</div>
-            <div class="visitor-info">
-              <div class="visitor-top">
-                <h3 class="visitor-name">${sp.name}</h3>
-                <span class="pill-tag">${phaseTag}</span>
-                ${isNew ? '<span class="new-pill">NEW!</span>' : ''}
-                ${entry.synergy ? '<span class="synergy-pill">✨ Secret Synergy</span>' : ''}
-                ${entry.warning ? '<span class="new-pill">⚠️ Chaos Warning</span>' : ''}
-              </div>
-              <p class="visitor-fact">${sp.fact}</p>
-              ${entry.synergy ? `<div class="synergy-note">Combo: ${entry.synergy}</div>` : ''}
-            </div>
-          `;
-          visitorsList.appendChild(card);
-        });
+        if (hasSecretFound()) unlockedMissions.add('secret_keeper');
+        if (getCoreFoundCount() === 14) unlockedMissions.add('master_naturalist');
+        saveProgress();
       }
 
       /* ----------------------------------------------------------------------
-         7. PHASE 1: AFTERNOON REVEAL
+         9. TAP-TO-SPOT INTERACTIVE STAGE LOGIC
+         ---------------------------------------------------------------------- */
+      function getCurrentPhaseEntries() {
+        return currentPhase === 'afternoon' ? roundResults.afternoon : roundResults.dusk;
+      }
+
+      function spawnSparkleBurst(x, y) {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('transform', `translate(${x + 28}, ${y + 28})`);
+        g.innerHTML = `
+          <g class="sparkle-burst">
+            <circle cx="0" cy="-22" r="4" fill="#FDE047" />
+            <circle cx="20" cy="-8" r="3.5" fill="#FFF" />
+            <circle cx="14" cy="18" r="4" fill="#FDE047" />
+            <circle cx="-16" cy="16" r="3.5" fill="#FFF" />
+            <circle cx="-22" cy="-6" r="4" fill="#FDE047" />
+          </g>
+        `;
+        effectsLayer.appendChild(g);
+        setTimeout(() => g.remove(), 700);
+      }
+
+      function placeInteractiveAnimals(entries) {
+        animalsLayer.innerHTML = '';
+        spottedInPhase.clear();
+
+        entries.forEach((entry) => {
+          const sp = entry.species;
+          // Outer positioning group: holds ONLY the SVG translate/scale transform (no CSS animation)
+          const posGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          posGroup.setAttribute('transform', `translate(${sp.stagePos.x}, ${sp.stagePos.y}) scale(${sp.stagePos.scale})`);
+          posGroup.classList.add('visitor-pos');
+
+          // Inner interactive/animated group: handles pop-in, hover scale, tap target, and spotted state
+          const animGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          animGroup.setAttribute('tabindex', '0');
+          animGroup.setAttribute('role', 'button');
+          animGroup.setAttribute('aria-label', `Spot ${sp.name}`);
+          animGroup.dataset.speciesId = sp.id;
+          animGroup.classList.add('yard-animal', 'visitor-anim');
+
+          const ringColor = sp.secret ? '#F59E0B' : '#FEF08A';
+          const isAirborne = sp.id === 'monarch' || sp.id === 'hummingbird' || sp.id === 'bumblebee' || sp.id === 'fireflies';
+          const groundShadow = isAirborne
+            ? ''
+            : '<ellipse cx="27" cy="48" rx="16" ry="4.2" fill="#0A140F" opacity="0.32" pointer-events="none" />';
+
+          animGroup.innerHTML = `
+            <g class="visitor-hover-wrap">
+              ${groundShadow}
+              <circle class="unspotted-ring" cx="27" cy="27" r="30" fill="none" stroke="${ringColor}" stroke-width="3.5" />
+              <g class="${sp.stagePos.anim}">${sp.svg}</g>
+              <g class="tap-badge" transform="translate(27, -4)">
+                <rect x="-18" y="-11" width="36" height="16" rx="8" fill="${sp.secret ? '#C45127' : '#1B3B2B'}" />
+                <text x="0" y="0" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="800" font-family="sans-serif">${sp.secret ? '★ TAP' : 'TAP!'}</text>
+              </g>
+            </g>
+          `;
+
+          const handleSpot = () => spotVisitor(entry, animGroup);
+          animGroup.addEventListener('click', handleSpot);
+          animGroup.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handleSpot();
+            }
+          });
+
+          posGroup.appendChild(animGroup);
+          animalsLayer.appendChild(posGroup);
+        });
+
+        updateSpotCounter();
+      }
+
+      function spotVisitor(entry, svgNode, silent) {
+        const sp = entry.species;
+        if (spottedInPhase.has(sp.id)) return;
+
+        spottedInPhase.add(sp.id);
+        if (svgNode) svgNode.classList.add('spotted');
+
+        const isNew = roundResults.newlyDiscovered.has(sp.id);
+        foundSpecies.add(sp.id);
+        checkMissions();
+        updateHeaderStats();
+
+        if (!silent) {
+          spawnSparkleBurst(sp.stagePos.x, sp.stagePos.y);
+          playDiscoveryChime(isNew, !!sp.secret);
+        }
+
+        appendVisitorCard(entry, isNew);
+        updateSpotCounter();
+      }
+
+      function updateSpotCounter() {
+        const entries = getCurrentPhaseEntries();
+        const total = entries.length;
+        const spotted = spottedInPhase.size;
+
+        if (total === 0) {
+          stageFooterBar.classList.add('hidden');
+          return;
+        }
+
+        stageFooterBar.classList.remove('hidden');
+        if (spotted < total) {
+          spotCounter.textContent = `Tap visitors in the yard to spot them (${spotted}/${total} spotted)`;
+          revealAllBtn.classList.remove('hidden');
+        } else {
+          spotCounter.textContent = `All ${total} ${currentPhase === 'afternoon' ? 'afternoon' : 'nocturnal'} visitors spotted!`;
+          revealAllBtn.classList.add('hidden');
+        }
+      }
+
+      function revealAllInPhase() {
+        const entries = getCurrentPhaseEntries();
+        let revealedAny = false;
+        entries.forEach((entry) => {
+          if (!spottedInPhase.has(entry.species.id)) {
+            const node = animalsLayer.querySelector(`[data-species-id="${entry.species.id}"]`);
+            spotVisitor(entry, node, true);
+            revealedAny = true;
+          }
+        });
+        if (revealedAny) playDiscoveryChime(true, false);
+      }
+
+      function appendVisitorCard(entry, isNew) {
+        // Remove placeholder prompt if present
+        const prompt = visitorsList.querySelector('.empty-phase-msg');
+        if (prompt) prompt.remove();
+
+        const sp = entry.species;
+        const phaseTag = sp.secret
+          ? '<span class="synergy-pill">★ Secret 15th!</span>'
+          : sp.phase === 'afternoon'
+            ? '<span class="pill-tag">Afternoon Visitor</span>'
+            : '<span class="pill-tag">Dusk Visitor</span>';
+
+        const card = document.createElement('article');
+        card.className = 'visitor-card' + (sp.secret ? ' secret-card' : '');
+        card.innerHTML = `
+          <div class="visitor-art">${sp.svg}</div>
+          <div class="visitor-info">
+            <div class="visitor-top">
+              <h3 class="visitor-name">${sp.name}</h3>
+              ${isNew ? '<span class="new-pill">NEW!</span>' : ''}
+              ${phaseTag}
+              ${entry.synergy && !sp.secret ? '<span class="synergy-pill">✨ Secret Synergy</span>' : ''}
+              ${entry.warning ? '<span class="warn-pill">⚠️ Chaos Warning</span>' : ''}
+            </div>
+            <p class="visitor-fact">${sp.fact}</p>
+            ${entry.synergy ? `<div class="synergy-note">Combo: ${entry.synergy}</div>` : ''}
+          </div>
+        `;
+        visitorsList.prepend(card);
+      }
+
+      /* ----------------------------------------------------------------------
+         10. PHASE 1: AFTERNOON REVEAL
          ---------------------------------------------------------------------- */
       function startAfternoonPhase() {
         currentPhase = 'afternoon';
         evaluateYard();
-
-        // Mark afternoon species as discovered
-        roundResults.afternoon.forEach((e) => foundSpecies.add(e.species.id));
-        saveFoundSpecies();
-        updateHeaderStats();
+        playTapSound(false);
 
         builderSection.classList.add('hidden');
         revealSection.classList.remove('hidden');
@@ -1767,47 +2304,50 @@
 
         phasePill.textContent = '☀️ Afternoon Visitors';
         phasePill.classList.remove('dusk');
-        stageHint.textContent = `${roundResults.afternoon.length} daytime visitor${roundResults.afternoon.length === 1 ? '' : 's'} spotted`;
+        stageHint.textContent = `${roundResults.afternoon.length} daytime visitor${roundResults.afternoon.length === 1 ? '' : 's'} arrived`;
 
         revealHeading.textContent = 'Afternoon Visitors';
-        revealSub.textContent = 'Your backyard is bustling in the afternoon light.';
+        revealSub.textContent = roundResults.afternoon.length > 0
+          ? 'Tap each glowing visitor in your yard above to log them into your Field Guide.'
+          : 'Your yard is quiet this afternoon—let’s see who arrives at dusk!';
         warningsContainer.innerHTML = '';
 
-        animalsLayer.innerHTML = '';
-        placeAnimalsInStage(roundResults.afternoon);
-        renderVisitorCards(roundResults.afternoon);
+        visitorsList.innerHTML = roundResults.afternoon.length > 0
+          ? '<div class="empty-phase-msg">👆 Tap any glowing animal in the backyard above to spot it!</div>'
+          : '<div class="empty-phase-msg">No daytime visitors spotted this setup. Try watching until dusk!</div>';
 
+        placeInteractiveAnimals(roundResults.afternoon);
         phaseActionWrap.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       /* ----------------------------------------------------------------------
-         8. PHASE 2: DUSK REVEAL, VETOES & ARCHETYPE
+         11. PHASE 2: DUSK REVEAL, VETOES & ARCHETYPE
          ---------------------------------------------------------------------- */
       function startDuskPhase() {
+        // Auto-log any unspotted afternoon visitors so players don't miss progress
+        roundResults.afternoon.forEach((e) => foundSpecies.add(e.species.id));
+
         currentPhase = 'dusk';
         yardSvg.classList.add('is-dusk');
-
-        // Mark dusk species as discovered
-        roundResults.dusk.forEach((e) => foundSpecies.add(e.species.id));
-        saveFoundSpecies();
-        updateHeaderStats();
+        playTapSound(false);
 
         phasePill.textContent = '🌙 Dusk & Nightfall';
         phasePill.classList.add('dusk');
         stageHint.textContent = `${roundResults.dusk.length} nocturnal visitor${roundResults.dusk.length === 1 ? '' : 's'} arrived`;
 
         revealHeading.textContent = 'Dusk & Nocturnal Visitors';
-        revealSub.textContent = 'As twilight settles over New England, the night shift arrives.';
+        revealSub.textContent = roundResults.dusk.length > 0
+          ? 'As twilight settles over New England, tap each night visitor in the yard to spot them!'
+          : 'A quiet night in the yard.';
 
-        // Build Veto & Warning Callouts
         warningsContainer.innerHTML = '';
 
         if (selectedItems.has('floodlights')) {
           const vetoNames = roundResults.vetoed.map((v) => v.name).join(' and ');
           const extra = vetoNames
             ? `Your floodlights actively blocked <strong>${vetoNames}</strong> from visiting tonight!`
-            : `Even if you didn't place leaf piles or brush, harsh night lighting keeps fireflies and owls away.`;
+            : `Harsh night lighting washes out the dark skies that fireflies and owls depend on.`;
           warningsContainer.innerHTML += `
             <div class="callout-box">
               <div class="callout-title">💡 Light Pollution Veto!</div>
@@ -1820,7 +2360,7 @@
           warningsContainer.innerHTML += `
             <div class="callout-box">
               <div class="callout-title">🐻 Porch Bear Alert!</div>
-              <p>A hungry Black Bear wandered right up to your porch! New England Fish &amp; Wildlife recommends taking down bird feeders by <strong>April 1</strong> and keeping trash locked indoors once bears wake from hibernation.</p>
+              <p>A hungry Black Bear wandered right up to your porch! New England wildlife agencies urge residents to take down bird feeders by <strong>April 1</strong> and keep trash secured indoors once bears wake from hibernation.</p>
             </div>
           `;
         } else if (selectedItems.has('pet_food')) {
@@ -1832,10 +2372,13 @@
           `;
         }
 
-        // Replace daytime animals with nocturnal visitors in the yard
-        animalsLayer.innerHTML = '';
-        placeAnimalsInStage(roundResults.dusk);
-        renderVisitorCards(roundResults.dusk);
+        visitorsList.innerHTML = roundResults.dusk.length > 0
+          ? '<div class="empty-phase-msg">🌙 Tap each glowing night visitor in the yard above—or tap "Reveal All Visitors."</div>'
+          : '<div class="empty-phase-msg">No nocturnal visitors arrived tonight.</div>';
+
+        placeInteractiveAnimals(roundResults.dusk);
+        checkMissions();
+        updateHeaderStats();
 
         phaseActionWrap.classList.add('hidden');
         renderArchetypeCard();
@@ -1844,10 +2387,11 @@
       }
 
       /* ----------------------------------------------------------------------
-         9. ARCHETYPE GENERATOR & SHARE TEXT
+         12. ARCHETYPE, NEIGHBOR QUOTES, TEASER HINT & NATIVE SHARE
          ---------------------------------------------------------------------- */
       function computeArchetype() {
         const totalSpecies = roundResults.afternoon.length + roundResults.dusk.length;
+        const hasBobcat = roundResults.dusk.some((e) => e.species.id === 'bobcat');
         const hasBear = selectedItems.has('bird_feeder') || selectedItems.has('trash_can');
         const hasChaos = selectedItems.has('trash_can') && selectedItems.has('pet_food');
         const hasFlood = selectedItems.has('floodlights');
@@ -1856,49 +2400,73 @@
         const allHelpers = ['milkweed', 'brush_pile', 'birdbath', 'blueberry', 'leaves', 'mud_dish']
           .filter((id) => selectedItems.has(id)).length === 5;
 
+        if (hasBobcat) {
+          return {
+            title: 'Secret Bobcat Sanctuary',
+            summary: 'Wild, dark, and undisturbed—you created the rare New England haven that lured a Bobcat onto the stone wall!',
+            quote: '“Your neighbor swears they saw a Bobcat on your stone wall at dusk, and now nobody on the street is letting their cat out.”'
+          };
+        }
         if (hasChaos && selectedItems.has('bird_feeder')) {
           return {
             title: 'The Bear Buffet',
-            summary: 'Every hungry mammal in the county just left your porch a five-star review.'
+            summary: 'Every hungry mammal in the county just left your porch a five-star review.',
+            quote: '“The town Facebook group just posted a blurry photo of your porch bear with 47 comments arguing about bird feeders.”'
           };
         }
         if (hasFlood && roundResults.vetoed.length > 0) {
           return {
             title: 'Too Bright to Bite',
-            summary: 'Your yard is visible from space—great for security, tough for fireflies and owls.'
+            summary: 'Your yard is visible from space—great for security, tough for fireflies and owls.',
+            quote: '“Your neighbor across the stone wall thanked you for lighting up their bedroom like Fenway Park at midnight.”'
           };
         }
         if (hasPollinators && !hasBear) {
           return {
             title: 'Certified Pollinator Paradise',
-            summary: 'Native blooms, sweet berries, and mineral mud made your yard a monarch magnet!'
+            summary: 'Native blooms, sweet berries, and mineral mud made your yard a monarch magnet!',
+            quote: '“Your neighbor says your yard is looking a little wild, right before asking how you got all the monarchs and hummingbirds.”'
           };
         }
         if (allHelpers && selectedItems.has('leaves') && selectedItems.has('brush_pile')) {
           return {
             title: 'HOA Nightmare (Wildlife Dream)',
-            summary: 'Untidy to the neighbors, absolute five-star luxury to New England wildlife.'
+            summary: 'Untidy to the neighbors, absolute five-star luxury to New England wildlife.',
+            quote: '“Your neighbor peeked over the stone wall, muttered about raking leaves, and immediately spotted a Box Turtle.”'
           };
         }
         if (hasCozyNight) {
           return {
             title: 'Cozy Midnight Oasis',
-            summary: 'Dark skies, leaf litter, and brushy shelter created a haven for nocturnal neighbors.'
+            summary: 'Dark skies, leaf litter, and brushy shelter created a haven for nocturnal neighbors.',
+            quote: '“Your neighbor heard a Barred Owl calling from your oak tree and finally forgave you for not raking the back corner.”'
           };
         }
         if (hasBear || selectedItems.has('pet_food')) {
           return {
             title: 'Porch Chaos Coordinator',
-            summary: 'You welcomed some wild visitors—plus a few bold midnight snackers on the steps!'
+            summary: 'You welcomed some wild visitors—plus a few bold midnight snackers on the steps!',
+            quote: '“Your neighbor wants to know if that raccoon on your porch is paying rent yet.”'
           };
         }
         return {
           title: 'Balanced Backyard Sanctuary',
-          summary: `A welcoming New England yard that hosted ${totalSpecies} species from afternoon to dusk.`
+          summary: `A welcoming New England yard that hosted ${totalSpecies} species from afternoon to dusk.`,
+          quote: '“Your neighbor waved over the stone wall and asked where you picked up that nice shallow birdbath.”'
         };
       }
 
-      let lastArchetype = null;
+      function renderTeaserHint() {
+        const missingCore = CORE_SPECIES.filter((sp) => !foundSpecies.has(sp.id));
+        if (missingCore.length > 0) {
+          const pick = missingCore[Math.floor(Math.random() * missingCore.length)];
+          teaserHintBox.innerHTML = `<strong>Next-Round Hint:</strong> Still missing ${missingCore.length} core species. <em>${pick.hint}</em>`;
+        } else if (!hasSecretFound()) {
+          teaserHintBox.innerHTML = `<strong>Secret 15th Species Hint:</strong> You found all 14 core species! <em>${SECRET_SPECIES.hint}</em>`;
+        } else {
+          teaserHintBox.innerHTML = `<strong>🏆 15/14 Complete!</strong> You’ve discovered every single New England visitor, including the secret Bobcat!`;
+        }
+      }
 
       function renderArchetypeCard() {
         lastArchetype = computeArchetype();
@@ -1906,106 +2474,185 @@
 
         archetypeTitle.textContent = lastArchetype.title;
         archetypeSummary.textContent = lastArchetype.summary;
+        neighborQuoteText.textContent = lastArchetype.quote;
         statRoundSpecies.textContent = totalRound;
         statRoundSynergies.textContent = roundResults.synergies.length;
-        statTotalGuide.textContent = `${foundSpecies.size}/${SPECIES.length}`;
-        copyResultBtn.textContent = '📋 Copy Result';
+        statTotalGuide.textContent = formatFoundBadge();
+        shareResultBtn.textContent = '📤 Share Result';
+        renderTeaserHint();
       }
 
-      function copyShareResult() {
+      function buildShareText() {
         const totalRound = roundResults.afternoon.length + roundResults.dusk.length;
-        const shareText = [
+        const coreFound = getCoreFoundCount();
+        const secretSuffix = hasSecretFound() ? ' (15/14 Secret Unlocked! 🐾)' : '';
+        return [
           `🌿 Backyard Visitors (New England Animals)`,
-          `🏡 Archetype: ${lastArchetype.title}`,
-          `🦋 Species Visited: ${totalRound} | ✨ Synergies: ${roundResults.synergies.length}`,
-          `📖 Field Guide: ${foundSpecies.size}/${SPECIES.length} discovered`,
-          `Play at newenglandanimals.substack.com/p/games`
+          `Yard Title: ${lastArchetype.title}`,
+          `Visitors Spotted: ${totalRound} species`,
+          `Field Guide: ${coreFound}/14${secretSuffix}`,
+          `Play free: https://newenglandanimals.substack.com/p/games`
         ].join('\n');
+      }
 
+      function copyFallback(text) {
         const textarea = document.createElement('textarea');
-        textarea.value = shareText;
+        textarea.value = text;
         textarea.style.position = 'fixed';
         textarea.style.opacity = '0';
         document.body.appendChild(textarea);
-        textarea.focus();
         textarea.select();
         try {
           document.execCommand('copy');
-          copyResultBtn.textContent = '✅ Copied!';
-          setTimeout(() => {
-            copyResultBtn.textContent = '📋 Copy Result';
-          }, 2200);
-        } catch (err) {
-          copyResultBtn.textContent = 'Copy unavailable';
+          shareResultBtn.textContent = '✅ Copied to Clipboard!';
+        } catch (e) {
+          shareResultBtn.textContent = 'Copy Failed';
         }
         document.body.removeChild(textarea);
+        setTimeout(() => {
+          shareResultBtn.textContent = '📤 Share Result';
+        }, 2600);
+      }
+
+      async function handleShareResult() {
+        const shareText = buildShareText();
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: 'Backyard Visitors — New England Animals',
+              text: shareText
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        copyFallback(shareText);
       }
 
       /* ----------------------------------------------------------------------
-         10. RESET / BUILD A NEW YARD
+         13. REBUILD YARD
          ---------------------------------------------------------------------- */
-      function resetYard() {
+      function resetToBuildPhase() {
         currentPhase = 'build';
         selectedItems.clear();
+        spottedInPhase.clear();
         yardSvg.classList.remove('is-dusk', 'has-floodlights');
         animalsLayer.innerHTML = '';
+        effectsLayer.innerHTML = '';
         syncYardItems();
+
+        stageFooterBar.classList.add('hidden');
+        builderSection.classList.remove('hidden');
+        revealSection.classList.add('hidden');
+        archetypeSection.classList.add('hidden');
 
         phasePill.textContent = '☀️ Afternoon Setup';
         phasePill.classList.remove('dusk');
         stageHint.textContent = 'Pick 5 items to build your yard';
-
-        builderSection.classList.remove('hidden');
-        revealSection.classList.add('hidden');
-        archetypeSection.classList.add('hidden');
 
         renderItemGrid();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       /* ----------------------------------------------------------------------
-         11. BACKYARD FIELD GUIDE MODAL
+         14. FIELD GUIDE & MISSIONS MODAL
          ---------------------------------------------------------------------- */
-      function openFieldGuide() {
-        modalFoundCount.textContent = `${foundSpecies.size}/${SPECIES.length}`;
-        guideGrid.innerHTML = '';
+      function setModalTab(tab) {
+        const isGuide = tab === 'guide';
+        tabGuideBtn.classList.toggle('active', isGuide);
+        tabGuideBtn.setAttribute('aria-selected', String(isGuide));
+        tabMissionsBtn.classList.toggle('active', !isGuide);
+        tabMissionsBtn.setAttribute('aria-selected', String(!isGuide));
+        guideGrid.classList.toggle('hidden', !isGuide);
+        missionsList.classList.toggle('hidden', isGuide);
+      }
 
-        SPECIES.forEach((sp) => {
-          const isFound = foundSpecies.has(sp.id);
+      function renderGuideModal() {
+        modalFoundCount.textContent = formatFoundBadge();
+        missionsCountLbl.textContent = `${unlockedMissions.size}/${MISSIONS.length}`;
+
+        // Render 14 Core Species
+        guideGrid.innerHTML = '';
+        CORE_SPECIES.forEach((sp) => {
+          const discovered = foundSpecies.has(sp.id);
           const card = document.createElement('div');
-          card.className = 'guide-card' + (isFound ? '' : ' undiscovered');
+          card.className = 'guide-card' + (discovered ? '' : ' undiscovered');
           card.innerHTML = `
             <div class="guide-art">${sp.svg}</div>
-            <div class="guide-name">${isFound ? sp.name : '???'}</div>
-            <span class="pill-tag">${sp.phase === 'afternoon' ? '☀️ Afternoon' : '🌙 Dusk'}</span>
-            <p class="guide-text">${isFound ? sp.fact : sp.hint}</p>
+            <div class="guide-name">${discovered ? sp.name : '???'}</div>
+            <p class="guide-text">${discovered ? sp.fact : 'Hint: ' + sp.hint}</p>
           `;
           guideGrid.appendChild(card);
         });
 
+        // Render Secret 15th Species Bonus Card once discovered
+        if (hasSecretFound()) {
+          const sp = SECRET_SPECIES;
+          const bonus = document.createElement('div');
+          bonus.className = 'guide-card secret-bonus';
+          bonus.innerHTML = `
+            <span class="synergy-pill">★ BONUS 15TH SPECIES UNLOCKED</span>
+            <div class="guide-art">${sp.svg}</div>
+            <div class="guide-name">${sp.name}</div>
+            <p class="guide-text">${sp.fact}</p>
+          `;
+          guideGrid.appendChild(bonus);
+        }
+
+        // Render 5 Missions
+        missionsList.innerHTML = '';
+        MISSIONS.forEach((m) => {
+          const done = unlockedMissions.has(m.id);
+          const row = document.createElement('div');
+          row.className = 'mission-card' + (done ? ' completed' : '');
+          row.innerHTML = `
+            <div class="mission-check" aria-hidden="true">✓</div>
+            <div>
+              <div class="mission-title">${m.title}</div>
+              <div class="mission-desc">${m.desc}</div>
+            </div>
+          `;
+          missionsList.appendChild(row);
+        });
+      }
+
+      function openGuideModal() {
+        renderGuideModal();
+        setModalTab('guide');
         confirmResetBox.classList.add('hidden');
         resetGuideTrigger.classList.remove('hidden');
         guideModal.classList.remove('hidden');
       }
 
-      function closeFieldGuide() {
+      function closeGuideModal() {
         guideModal.classList.add('hidden');
       }
 
       /* ----------------------------------------------------------------------
-         12. EVENT LISTENERS & INIT
+         15. EVENT LISTENERS & INIT
          ---------------------------------------------------------------------- */
+      soundToggleBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundToggleBtn.textContent = soundEnabled ? '🔊' : '🔇';
+        if (soundEnabled) playTapSound(false);
+      });
+
       startRevealBtn.addEventListener('click', startAfternoonPhase);
       watchDuskBtn.addEventListener('click', startDuskPhase);
-      copyResultBtn.addEventListener('click', copyShareResult);
-      rebuildBtn.addEventListener('click', resetYard);
+      revealAllBtn.addEventListener('click', revealAllInPhase);
+      shareResultBtn.addEventListener('click', handleShareResult);
+      rebuildBtn.addEventListener('click', resetToBuildPhase);
 
-      openGuideBtn.addEventListener('click', openFieldGuide);
-      openGuideEndBtn.addEventListener('click', openFieldGuide);
-      closeGuideBtn.addEventListener('click', closeFieldGuide);
-      closeGuideFooterBtn.addEventListener('click', closeFieldGuide);
+      openGuideBtn.addEventListener('click', openGuideModal);
+      openGuideEndBtn.addEventListener('click', openGuideModal);
+      closeGuideBtn.addEventListener('click', closeGuideModal);
+      closeGuideFooterBtn.addEventListener('click', closeGuideModal);
+      tabGuideBtn.addEventListener('click', () => setModalTab('guide'));
+      tabMissionsBtn.addEventListener('click', () => setModalTab('missions'));
+
       guideModal.addEventListener('click', (e) => {
-        if (e.target === guideModal) closeFieldGuide();
+        if (e.target === guideModal) closeGuideModal();
       });
 
       resetGuideTrigger.addEventListener('click', () => {
@@ -2020,17 +2667,21 @@
 
       confirmResetYes.addEventListener('click', () => {
         foundSpecies.clear();
-        saveFoundSpecies();
+        unlockedMissions.clear();
+        saveProgress();
         updateHeaderStats();
-        openFieldGuide();
+        renderGuideModal();
+        confirmResetBox.classList.add('hidden');
+        resetGuideTrigger.classList.remove('hidden');
       });
 
-      // Initialize Game
+      // Initialize
       renderItemGrid();
-      syncYardItems();
     })();
   </script>
+
+  <!-- GoatCounter Analytics -->
   <script data-goatcounter="https://newenglandanimals.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+          async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
