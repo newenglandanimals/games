@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Safe or Save? — New England Animals</title>
+  <style>
+    :root {
+      --bg: #f8f6f1;
+      --surface: #ffffff;
+      --header-bg: #1b3f2b;
+      --accent-rust: #c85a32;
+      --forest: #1f4d36;
+      --forest-light: #e6f2ec;
+      --terra: #b8442a;
+      --terra-light: #fcece8;
+      --pill-bg: #eaf0f6;
+      --pill-ink: #3f5e78;
+      --ink: #1e2421;
+      --muted: #5a6660;
+      --border: #e6e2d8;
+      --shadow: 0 8px 24px rgba(27, 63, 43, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.45;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Brand Header matching Wild Stats */
+    .top-bar {
+      width: 100%;
+      background: var(--header-bg);
+      border-bottom: 3px solid var(--accent-rust);
+      color: #ffffff;
+      padding: 12px 18px;
+    }
+
+    .top-bar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #b7d1c1;
+      margin-bottom: 2px;
+    }
+
+    .brand-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .stat-pills {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .stat-pill {
+      min-width: 68px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.10);
+    }
+
+    .stat-pill.best-pill {
+      background: rgba(200, 128, 62, 0.24);
+      border-color: rgba(230, 170, 105, 0.30);
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #d6e4dc;
+      margin-bottom: 1px;
+    }
+
+    .stat-pill.best-pill .stat-label {
+      color: #f0d7b8;
+    }
+
+    .stat-value {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    /* Main Game Column */
+    .app {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 20px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .deck-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--pill-ink);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-rust);
+      transition: width 0.3s ease;
+    }
+
+    /* Card Deck Stage (Distinct layered deck look) */
+    .stage {
+      position: relative;
+      min-height: 340px;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    .stage::before,
+    .stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    .stage::before {
+      transform: translateY(10px) scale(0.95);
+      opacity: 0.65;
+      z-index: 0;
+    }
+
+    .stage::after {
+      transform: translateY(5px) scale(0.975);
+      opacity: 0.85;
+      z-index: 1;
+    }
+
+    .card {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 24px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .card.dragging {
+      transition: none;
+      cursor: grabbing;
+    }
+
+    .stamp {
+      position: absolute;
+      top: 18px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      border: 2.5px solid;
+    }
+
+    .stamp.leave {
+      left: 16px;
+      color: var(--forest);
+      border-color: var(--forest);
+      background: var(--forest-light);
+      transform: rotate(-8deg);
+    }
+
+    .stamp.call {
+      right: 16px;
+      color: var(--terra);
+      border-color: var(--terra);
+      background: var(--terra-light);
+      transform: rotate(8deg);
+    }
+
+    .card-tag-wrap {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--pill-bg);
+      color: var(--pill-ink);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .card-emoji {
+      font-size: 3.3rem;
+      text-align: center;
+      margin: 4px 0 12px;
+    }
+
+    .card-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 10px;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .card-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .swipe-hint {
+      font-size: 0.76rem;
+      color: #84908a;
+      text-align: center;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Action Buttons */
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .btn-leave {
+      background: var(--forest);
+      color: #fff;
+    }
+
+    .btn-call {
+      background: var(--accent-rust);
+      color: #fff;
+    }
+
+    .btn-next {
+      width: 100%;
+      background: var(--header-bg);
+      color: #fff;
+      margin-top: 8px;
+    }
+
+    .btn-share {
+      width: 100%;
+      background: var(--forest-light);
+      color: var(--forest);
+      border: 1.5px solid var(--forest);
+    }
+
+    /* Feedback Panel */
+    .feedback {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--pill-ink);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      animation: fadeUp 0.2s ease;
+    }
+
+    .feedback.show { display: flex; }
+
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .badge.correct { background: var(--forest-light); color: var(--forest); }
+    .badge.wrong { background: var(--terra-light); color: var(--terra); }
+
+    .feedback-verdict {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .feedback-why {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    /* End Screen */
+    .end-screen {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .end-screen.show { display: flex; }
+
+    .end-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--pill-ink);
+    }
+
+    .score-big {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.7rem;
+      font-weight: 700;
+      color: var(--header-bg);
+      line-height: 1;
+    }
+
+    .best-line {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent-rust);
+    }
+
+    .rank-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .end-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .resource-link {
+      display: inline-block;
+      color: var(--forest);
+      font-weight: 700;
+      text-decoration: underline;
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+
+    /* Brand Footer matching Wild Stats */
+    footer {
+      width: 100%;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .disclaimer-trigger {
+      background: none;
+      border: none;
+      color: var(--forest);
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.75rem;
+      padding: 0 2px;
+    }
+
+    /* Disclaimer Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 24, 22, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      max-width: 440px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 85dvh;
+      overflow-y: auto;
+    }
+
+    .modal h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+    }
+
+    .modal p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div>
+        <div class="brand-eyebrow">New England Animals</div>
+        <h1 class="brand-title">Safe or Save?</h1>
+      </div>
+      <div class="stat-pills">
+        <div class="stat-pill">
+          <span class="stat-label">Score</span>
+          <span class="stat-value" id="headerScore">0</span>
+        </div>
+        <div class="stat-pill best-pill">
+          <span class="stat-label">Best</span>
+          <span class="stat-value" id="headerBest">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app">
+    <div class="deck-meta">
+      <span id="cardCounter">Scenario 1 of 10</span>
+      <span>Swipe or Tap</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <section class="stage" id="stage" aria-live="polite">
+      <article class="card" id="card">
+        <div class="stamp leave" id="stampLeave">Safe</div>
+        <div class="stamp call" id="stampCall">Save</div>
+        <div>
+          <div class="card-tag-wrap"><span class="card-tag" id="cardTag">Backyard Lawn</span></div>
+          <div class="card-emoji" id="cardEmoji">🐰</div>
+          <h2 class="card-title" id="cardTitle"></h2>
+          <p class="card-desc" id="cardDesc"></p>
+        </div>
+        <div class="swipe-hint">← Swipe left for Safe &nbsp;|&nbsp; Swipe right for Save →</div>
+      </article>
+    </section>
+
+    <div class="actions" id="actionButtons">
+      <button class="btn btn-leave" id="btnLeave" type="button">
+        ← Safe
+        <span class="btn-sub">Leave It Alone</span>
+      </button>
+      <button class="btn btn-call" id="btnCall" type="button">
+        Save →
+        <span class="btn-sub">Call a Rehabber</span>
+      </button>
+    </div>
+
+    <section class="feedback" id="feedback" aria-live="polite">
+      <span class="badge" id="feedbackBadge"></span>
+      <div class="feedback-verdict" id="feedbackVerdict"></div>
+      <p class="feedback-why" id="feedbackWhy"></p>
+      <button class="btn btn-next" id="btnNext" type="button">Next Scenario →</button>
+    </section>
+
+    <section class="end-screen" id="endScreen">
+      <div class="end-eyebrow">Round Complete</div>
+      <div class="score-big" id="finalScore">0 / 10</div>
+      <div class="best-line" id="bestLine"></div>
+      <div class="rank-title" id="rankTitle"></div>
+      <p style="font-size:0.92rem; color:var(--muted);" id="rankNote"></p>
+      <div class="end-actions">
+        <button class="btn btn-share" id="btnShare" type="button">Share Your Score 📤</button>
+        <button class="btn btn-leave" id="btnReplay" type="button">Play Again (Reshuffle Deck)</button>
+      </div>
+      <a class="resource-link" href="https://ahnow.org/" target="_blank" rel="noopener noreferrer">
+        Find a Licensed New England Rehabber (Animal Help Now) ↗
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        Educational only—not veterinary, medical, or legal advice. Never handle wildlife bare-handed.
+        <button class="disclaimer-trigger" id="openDisclaimer" type="button">Read Full Disclaimer</button>
+      </div>
+      <div>Built by Dianna Carney for New England Animals.</div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="disclaimerModal" role="dialog" aria-modal="true" aria-labelledby="disclaimerHeading">
+    <div class="modal">
+      <h2 id="disclaimerHeading">Important Legal &amp; Safety Disclaimer</h2>
+      <p>
+        This game is provided by <strong>New England Animals</strong> strictly for general educational and entertainment purposes. It does not constitute veterinary, medical, wildlife-handling, or legal advice, and does not cover every species, injury, or state regulation.
+      </p>
+      <p>
+        Wild animals can bite, scratch, or transmit serious diseases such as rabies. Never touch, feed, or attempt to capture a wild animal—especially rabies-vector species (bats, raccoons, foxes, skunks, and woodchucks)—without direct guidance from a licensed wildlife rehabilitator, your state wildlife agency, or local Animal Control.
+      </p>
+      <p>
+        Wildlife laws vary across Massachusetts, Maine, New Hampshire, Vermont, Rhode Island, and Connecticut, and it is generally illegal to keep native wildlife without a permit. By playing this game, you agree that New England Animals and its contributors assume no liability for any injury, illness, property damage, or legal consequence resulting from actions taken based on this content.
+      </p>
+      <button class="btn btn-next" id="closeDisclaimer" type="button">I Understand</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "nea_safe_or_save_best";
+
+    const SCENARIOS = [
+      {
+        emoji: "🐰",
+        tag: "Backyard Lawn",
+        title: "Solo Baby Bunny in the Yard",
+        desc: "You spot a small eastern cottontail sitting motionless by itself in the grass during the afternoon. Its eyes are open, its ears are upright, and it has no visible wounds.",
+        answer: "leave",
+        why: "Mother cottontails only visit their nest at dawn and dusk so they don't attract predators, leaving babies alone most of the day. If a bunny is uninjured with open eyes and upright ears, it is already independent—just keep pets indoors and leave it be."
+      },
+      {
+        emoji: "🐦",
+        tag: "Sidewalk",
+        title: "Fledgling Robin on the Sidewalk",
+        desc: "A fluffy, feathered young robin with a short tail is hopping along the sidewalk and can't quite fly yet. Adult robins are chirping from a nearby tree.",
+        answer: "leave",
+        why: "Fledglings are fully feathered young birds that spend several days hopping on the ground learning to fly while their parents feed them nearby. Unless it is injured, leave it alone or gently nudge it into a nearby shrub away from foot traffic and pets."
+      },
+      {
+        emoji: "🦊",
+        tag: "Suburban Street",
+        title: "Red Fox Out During the Day",
+        desc: "You see an alert, healthy-looking red fox trotting across your yard at 11:00 AM. It pauses to sniff the ground and trots away when it notices you.",
+        answer: "leave",
+        why: "Red foxes are naturally active during daylight hours, especially in spring and summer when hunting to feed their kits. Daytime activity alone is not a sign of rabies, so simply enjoy the sighting from a respectful distance."
+      },
+      {
+        emoji: "🦌",
+        tag: "Tall Grass",
+        title: "Spotted Fawn Curled Up Alone",
+        desc: "You discover a silent, spotted white-tailed fawn tucked into tall grass near the edge of your yard with no mother deer anywhere in sight.",
+        answer: "leave",
+        why: "Does intentionally leave their camouflaged, nearly scentless fawns motionless for hours while foraging nearby to avoid drawing predators. Unless the fawn is visibly injured or its mother is confirmed dead, leave it alone so the doe feels safe returning."
+      },
+      {
+        emoji: "🐱",
+        tag: "Back Porch",
+        title: "Baby Bunny Caught by a Cat",
+        desc: "A neighborhood cat drops a baby rabbit on your porch. The bunny isn't visibly bleeding, and it's breathing fast while crouched in the corner.",
+        answer: "call",
+        why: "Even if there is no visible blood, cat saliva carries Pasteurella bacteria that can be fatal to wild rabbits within 24 to 48 hours without antibiotics. Place the bunny in a dark, quiet, cloth-lined box without food or water and contact a licensed wildlife rehabilitator immediately."
+      },
+      {
+        emoji: "🐾",
+        tag: "Driveway",
+        title: "Tiny Opossum Smaller Than a Dollar Bill",
+        desc: "You find a lone baby opossum wandering near your driveway. Measuring from nose to rump (excluding the tail), it is about 5 inches long.",
+        answer: "call",
+        why: "Young opossums measuring less than 7 inches from nose to rump (excluding the tail) are too small to survive on their own and likely fell off their mother. Gently contain it in a warm, ventilated box without offering food or water and call a licensed rehabber."
+      },
+      {
+        emoji: "🪟",
+        tag: "Patio",
+        title: "Bird Still Stunned After Window Strike",
+        desc: "A songbird flew into your picture window 35 minutes ago. It is still sitting puffed-up on the deck with its eyes half-closed and cannot fly away.",
+        answer: "call",
+        why: "Window strikes often cause internal head trauma or wing injuries even when a bird looks intact from the outside. Because it hasn't recovered within 30 minutes, place it in a dark, breathable paper bag or box without food or water and call a licensed rehabber."
+      },
+      {
+        emoji: "🐢",
+        tag: "Gravel Driveway",
+        title: "Snapping Turtle Digging in Gravel",
+        desc: "A large snapping turtle has crawled out of a nearby pond in June and is using her back legs to dig a hole along the edge of your gravel driveway.",
+        answer: "leave",
+        why: "In late spring and early summer, female snapping turtles travel overland to lay eggs in soft soil or gravel before heading back to the water. Give her plenty of space, keep pets inside, and never try to pick her up by the tail."
+      },
+      {
+        emoji: "🦝",
+        tag: "Yard",
+        title: "Raccoon Staggering in Circles",
+        desc: "A raccoon in your yard is stumbling, walking in repetitive circles, and seems completely disoriented as it bumps into your porch steps.",
+        answer: "call",
+        why: "Stumbling, circling, lethargy, or unprovoked aggression are neurological red flags for serious illnesses like canine distemper or rabies. Keep people and pets safely indoors and call a licensed wildlife rehabilitator or your local Animal Control Officer immediately."
+      },
+      {
+        emoji: "🐿️",
+        tag: "Under an Oak Tree",
+        title: "Eyes-Closed Baby Squirrel Cold on the Ground",
+        desc: "After a windy storm, you find a pink, hairless baby squirrel with closed eyes lying cold at the base of a tree, and no mother has returned.",
+        answer: "call",
+        why: "Hairless or eyes-closed baby squirrels cannot regulate their own body temperature and will not survive long if their mother doesn't retrieve them. Keep it warm in a cloth-lined box—never give it milk or water—and contact a licensed wildlife rehabilitator for guidance."
+      }
+    ];
+
+    let deck = [];
+    let currentIndex = 0;
+    let score = 0;
+    let bestScore = 0;
+    let isNewBest = false;
+    let locked = false;
+
+    const cardEl = document.getElementById("card");
+    const stageEl = document.getElementById("stage");
+    const actionsEl = document.getElementById("actionButtons");
+    const feedbackEl = document.getElementById("feedback");
+    const endScreenEl = document.getElementById("endScreen");
+
+    const headerScore = document.getElementById("headerScore");
+    const headerBest = document.getElementById("headerBest");
+
+    const cardEmoji = document.getElementById("cardEmoji");
+    const cardTag = document.getElementById("cardTag");
+    const cardTitle = document.getElementById("cardTitle");
+    const cardDesc = document.getElementById("cardDesc");
+    const stampLeave = document.getElementById("stampLeave");
+    const stampCall = document.getElementById("stampCall");
+
+    const cardCounter = document.getElementById("cardCounter");
+    const progressFill = document.getElementById("progressFill");
+
+    const feedbackBadge = document.getElementById("feedbackBadge");
+    const feedbackVerdict = document.getElementById("feedbackVerdict");
+    const feedbackWhy = document.getElementById("feedbackWhy");
+
+    const btnLeave = document.getElementById("btnLeave");
+    const btnCall = document.getElementById("btnCall");
+    const btnNext = document.getElementById("btnNext");
+    const btnShare = document.getElementById("btnShare");
+    const btnReplay = document.getElementById("btnReplay");
+
+    const disclaimerModal = document.getElementById("disclaimerModal");
+    document.getElementById("openDisclaimer").addEventListener("click", () => disclaimerModal.classList.add("open"));
+    document.getElementById("closeDisclaimer").addEventListener("click", () => disclaimerModal.classList.remove("open"));
+    disclaimerModal.addEventListener("click", (e) => {
+      if (e.target === disclaimerModal) disclaimerModal.classList.remove("open");
+    });
+
+    function getSavedBest() {
+      try {
+        const val = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+        return Number.isNaN(val) ? null : val;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveBest(val) {
+      try {
+        localStorage.setItem(STORAGE_KEY, String(val));
+      } catch {
+        // Ignore storage errors in restricted browsing modes
+      }
+    }
+
+    function getRank(points) {
+      if (points >= 9) {
+        return {
+          title: "Certified Backyard Naturalist",
+          emoji: "🌿",
+          note: "You know when nature has it handled and when a pro needs to step in."
+        };
+      }
+      if (points >= 6) {
+        return {
+          title: "Keen New England Trail Watcher",
+          emoji: "🥾",
+          note: "Solid instincts! A quick replay will lock in the tricky edge cases."
+        };
+      }
+      return {
+        title: "Well-Meaning Wildlife Helper",
+        emoji: "💛",
+        note: "Most people guess wrong on a few of these—reshuffle the deck and try another round."
+      };
+    }
+
+    function shuffle(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startGame() {
+      deck = shuffle(SCENARIOS);
+      currentIndex = 0;
+      score = 0;
+      isNewBest = false;
+      locked = false;
+
+      const saved = getSavedBest();
+      bestScore = saved !== null ? saved : 0;
+      headerBest.textContent = bestScore;
+      headerScore.textContent = "0";
+
+      btnShare.textContent = "Share Your Score 📤";
+      endScreenEl.classList.remove("show");
+      feedbackEl.classList.remove("show");
+      stageEl.style.display = "flex";
+      actionsEl.style.display = "grid";
+      renderCard();
+    }
+
+    function renderCard() {
+      const item = deck[currentIndex];
+      cardEmoji.textContent = item.emoji;
+      cardTag.textContent = item.tag;
+      cardTitle.textContent = item.title;
+      cardDesc.textContent = item.desc;
+
+      cardEl.style.transform = "translateX(0px) rotate(0deg)";
+      cardEl.style.opacity = "1";
+      stampLeave.style.opacity = "0";
+      stampCall.style.opacity = "0";
+
+      cardCounter.textContent = `Scenario ${currentIndex + 1} of ${deck.length}`;
+      headerScore.textContent = score;
+      progressFill.style.width = `${(currentIndex / deck.length) * 100}%`;
+
+      btnLeave.disabled = false;
+      btnCall.disabled = false;
+      locked = false;
+    }
+
+    function handleChoice(choice) {
+      if (locked) return;
+      locked = true;
+      btnLeave.disabled = true;
+      btnCall.disabled = true;
+
+      const item = deck[currentIndex];
+      const isCorrect = choice === item.answer;
+      if (isCorrect) {
+        score++;
+      }
+
+      const dir = choice === "leave" ? -1 : 1;
+      cardEl.style.transform = `translateX(${dir * 320}px) rotate(${dir * 16}deg)`;
+      cardEl.style.opacity = "0";
+
+      headerScore.textContent = score;
+      if (score > bestScore) {
+        headerBest.textContent = score;
+      }
+      progressFill.style.width = `${((currentIndex + 1) / deck.length) * 100}%`;
+
+      setTimeout(() => {
+        stageEl.style.display = "none";
+        actionsEl.style.display = "none";
+
+        feedbackBadge.textContent = isCorrect ? "Correct!" : "Not Quite";
+        feedbackBadge.className = `badge ${isCorrect ? "correct" : "wrong"}`;
+        feedbackVerdict.textContent =
+          item.answer === "leave"
+            ? "Safe — Leave It Alone"
+            : "Save — Call a Licensed Rehabber";
+        feedbackWhy.textContent = item.why;
+        btnNext.textContent =
+          currentIndex === deck.length - 1 ? "See Final Score →" : "Next Scenario →";
+        feedbackEl.classList.add("show");
+      }, 220);
+    }
+
+    function nextStep() {
+      feedbackEl.classList.remove("show");
+      currentIndex++;
+      if (currentIndex >= deck.length) {
+        showEndScreen();
+      } else {
+        stageEl.style.display = "flex";
+        actionsEl.style.display = "grid";
+        renderCard();
+      }
+    }
+
+    function showEndScreen() {
+      const prevBest = getSavedBest();
+      if (prevBest === null || score > prevBest) {
+        bestScore = score;
+        isNewBest = true;
+        saveBest(score);
+      } else {
+        bestScore = prevBest;
+        isNewBest = false;
+      }
+
+      const rank = getRank(score);
+
+      headerBest.textContent = bestScore;
+      document.getElementById("finalScore").textContent = `${score} / ${deck.length}`;
+      document.getElementById("bestLine").textContent = isNewBest
+        ? "New Best! 🏆"
+        : `Best: ${bestScore}/${deck.length}`;
+      document.getElementById("rankTitle").textContent = `${rank.title} ${rank.emoji}`;
+      document.getElementById("rankNote").textContent = rank.note;
+
+      endScreenEl.classList.add("show");
+    }
+
+    function buildShareText() {
+      const bestTag = isNewBest ? "(New Best! 🏆)" : `(Best: ${bestScore}/${deck.length})`;
+      const rank = getRank(score);
+
+      return [
+        "Safe or Save? | New England Animals 🐰🐦🦊",
+        `Score: ${score}/${deck.length} ${bestTag}`,
+        `Rank: ${rank.title} ${rank.emoji}`,
+        "Play Safe or Save? & more: newenglandanimals.org/games"
+      ].join("\n");
+    }
+
+    async function shareResult() {
+      const shareTitle = "Safe or Save? — New England Animals";
+      const shareText = buildShareText();
+
+      if (typeof navigator.share === "function") {
+        try {
+          await navigator.share({ title: shareTitle, text: shareText });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareText);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = shareText;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        btnShare.textContent = "Copied to Clipboard! ✓";
+        setTimeout(() => {
+          btnShare.textContent = "Share Your Score 📤";
+        }, 2200);
+      } catch {
+        btnShare.textContent = "Unable to copy — try again";
+      }
+    }
+
+    // Button & Keyboard Controls
+    btnLeave.addEventListener("click", () => handleChoice("leave"));
+    btnCall.addEventListener("click", () => handleChoice("call"));
+    btnNext.addEventListener("click", nextStep);
+    btnShare.addEventListener("click", shareResult);
+    btnReplay.addEventListener("click", startGame);
+
+    document.addEventListener("keydown", (e) => {
+      if (disclaimerModal.classList.contains("open")) return;
+      if (feedbackEl.classList.contains("show") && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        nextStep();
+      } else if (!locked && stageEl.style.display !== "none") {
+        if (e.key === "ArrowLeft") handleChoice("leave");
+        if (e.key === "ArrowRight") handleChoice("call");
+      }
+    });
+
+    // Touch / Mouse Swipe Gestures
+    let startX = 0;
+    let currentX = 0;
+    let isDragging = false;
+
+    cardEl.addEventListener("pointerdown", (e) => {
+      if (locked) return;
+      isDragging = true;
+      startX = e.clientX;
+      currentX = 0;
+      cardEl.classList.add("dragging");
+      cardEl.setPointerCapture(e.pointerId);
+    });
+
+    cardEl.addEventListener("pointermove", (e) => {
+      if (!isDragging || locked) return;
+      currentX = e.clientX - startX;
+      const rotate = currentX * 0.05;
+      cardEl.style.transform = `translateX(${currentX}px) rotate(${rotate}deg)`;
+
+      const intensity = Math.min(Math.abs(currentX) / 90, 1);
+      if (currentX < 0) {
+        stampLeave.style.opacity = intensity;
+        stampCall.style.opacity = 0;
+      } else {
+        stampCall.style.opacity = intensity;
+        stampLeave.style.opacity = 0;
+      }
+    });
+
+    function endDrag() {
+      if (!isDragging) return;
+      isDragging = false;
+      cardEl.classList.remove("dragging");
+
+      if (currentX < -85) {
+        handleChoice("leave");
+      } else if (currentX > 85) {
+        handleChoice("call");
+      } else {
+        cardEl.style.transform = "translateX(0px) rotate(0deg)";
+        stampLeave.style.opacity = 0;
+        stampCall.style.opacity = 0;
+      }
+    }
+
+    cardEl.addEventListener("pointerup", endDrag);
+    cardEl.addEventListener("pointercancel", endDrag);
+
+    startGame();
+  </script>
+</body>
+</html>
