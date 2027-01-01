@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Critter Match — New England Animals</title>
+  <meta name="description" content="A cozy, all-ages New England wildlife memory matching game with fun nature facts, read-aloud audio, and a collectible Critter Album." />
+
+  <!-- Google Fonts: Fredoka (playful headings/UI) & Nunito (clean, legible facts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!--
+    GOATCOUNTER ANALYTICS (GitHub Pages Ready)
+    Replace "YOUR-SITE-CODE" below with your GoatCounter subdomain
+    (e.g., https://newenglandanimals.goatcounter.com/count)
+    and uncomment the script tag when deploying to GitHub Pages.
+  -->
+  <!-- <script data-goatcounter="https://YOUR-SITE-CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script> -->
+
+  <style>
+    :root {
+      --bg-cream: #FAF6EE;
+      --bg-warm: #F2EBD9;
+      --forest: #1E4D3B;
+      --pine: #2D6A4F;
+      --pine-light: #40916C;
+      --rust: #D96B27;
+      --rust-light: #F4A261;
+      --teal: #2A7B88;
+      --gold: #E9B949;
+      --card-white: #FFFFFF;
+      --ink: #223029;
+      --ink-muted: #55665D;
+      --shadow-sm: 0 2px 6px rgba(30, 77, 59, 0.08);
+      --shadow-md: 0 6px 16px rgba(30, 77, 59, 0.12);
+      --shadow-lg: 0 12px 28px rgba(30, 77, 59, 0.18);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-display: 'Fredoka', ui-rounded, 'Hiragino Maru Gothic ProN', Quicksand, sans-serif;
+      --font-body: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(rgba(45, 106, 79, 0.06) 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    .app-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 12px;
+      width: 100%;
+    }
+
+    .eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 2px;
+    }
+
+    .title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--forest);
+      margin: 0;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    /* Controls Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .control-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--card-white);
+      padding: 4px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      border: 1.5px solid rgba(30, 77, 59, 0.1);
+      gap: 3px;
+    }
+
+    .icon-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--forest);
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      padding: 0;
+    }
+
+    .icon-btn svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-warm);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .icon-btn.active {
+      background: var(--forest);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(30, 77, 59, 0.25);
+    }
+
+    .icon-btn.active-habitat {
+      background: var(--pine);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(45, 106, 79, 0.25);
+    }
+
+    .icon-btn.utility {
+      background: var(--card-white);
+      border: 1.5px solid rgba(30, 77, 59, 0.12);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .icon-btn.utility:hover {
+      background: var(--bg-warm);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn.muted {
+      color: var(--ink-muted);
+      opacity: 0.72;
+    }
+
+    .album-btn {
+      width: auto;
+      padding: 0 12px 0 10px;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .album-badge {
+      background: var(--rust);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      line-height: 1.2;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(30, 77, 59, 0.1);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-pill strong {
+      font-family: var(--font-display);
+      color: var(--forest);
+      font-size: 1rem;
+    }
+
+    /* Non-Blocking Fact Banner */
+    .fact-banner {
+      width: 100%;
+      max-width: 680px;
+      min-height: 68px;
+      background: var(--card-white);
+      border: 2px solid rgba(45, 106, 79, 0.18);
+      border-left: 6px solid var(--pine);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .fact-banner.highlight {
+      border-left-color: var(--rust);
+      background: #FFFDF8;
+      animation: bannerPop 0.35s ease;
+    }
+
+    @keyframes bannerPop {
+      0% { transform: scale(0.97); }
+      50% { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+
+    .fact-avatar {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: var(--bg-warm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .fact-avatar svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .fact-text-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .fact-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin: 0 0 2px;
+      line-height: 1.2;
+    }
+
+    .fact-body {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.32;
+    }
+
+    .speak-btn {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: none;
+      background: var(--teal);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(42, 123, 136, 0.28);
+      transition: transform 0.14s ease, background-color 0.18s ease;
+    }
+
+    .speak-btn:hover {
+      background: #236772;
+      transform: scale(1.05);
+    }
+
+    .speak-btn:active {
+      transform: scale(0.93);
+    }
+
+    .speak-btn.speaking {
+      background: var(--rust);
+      animation: pulseRing 1s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(217, 107, 39, 0.5); }
+      70% { box-shadow: 0 0 0 10px rgba(217, 107, 39, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(217, 107, 39, 0); }
+    }
+
+    /* Game Board */
+    .board-wrap {
+      width: 100%;
+      max-width: 680px;
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .board {
+      width: 100%;
+      display: grid;
+      gap: 10px;
+      perspective: 1100px;
+    }
+
+    /* Grid sizes */
+    .board.grid-small {
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 460px;
+      gap: 14px;
+    }
+
+    .board.grid-medium {
+      grid-template-columns: repeat(4, 1fr);
+      max-width: 580px;
+      gap: 12px;
+    }
+
+    .board.grid-large {
+      grid-template-columns: repeat(5, 1fr);
+      max-width: 680px;
+      gap: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .board.grid-small {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .board.grid-medium {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 9px;
+      }
+      .board.grid-large {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+    }
+
+    /* 3D Card */
+    .card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      perspective: 900px;
+      outline: none;
+      user-select: none;
+    }
+
+    .card:focus-visible .card-inner {
+      box-shadow: 0 0 0 3px var(--rust);
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius-md);
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card.flipped .card-inner,
+    .card.matched .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card.matched {
+      cursor: default;
+    }
+
+    .card.matched .card-inner {
+      animation: matchBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .card.matched .card-front {
+      border-color: var(--pine-light);
+      box-shadow: 0 0 0 3px rgba(64, 145, 108, 0.28), 0 6px 16px rgba(45, 106, 79, 0.18);
+    }
+
+    @keyframes matchBounce {
+      0% { transform: rotateY(180deg) scale(1); }
+      40% { transform: rotateY(180deg) scale(1.08); }
+      75% { transform: rotateY(180deg) scale(0.97); }
+      100% { transform: rotateY(180deg) scale(1); }
+    }
+
+    /* Hint Wiggle */
+    .card.hint-wiggle .card-inner {
+      animation: hintWiggle 0.9s ease-in-out;
+      box-shadow: 0 0 0 4px var(--gold), 0 0 18px rgba(233, 185, 73, 0.65);
+    }
+
+    @keyframes hintWiggle {
+      0%, 100% { transform: rotateZ(0deg) scale(1); }
+      20% { transform: rotateZ(-5deg) scale(1.05); }
+      40% { transform: rotateZ(5deg) scale(1.05); }
+      60% { transform: rotateZ(-4deg) scale(1.04); }
+      80% { transform: rotateZ(3deg) scale(1.02); }
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-md);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Cozy Forest Card Back */
+    .card-back {
+      background: linear-gradient(145deg, #235944 0%, #1E4D3B 60%, #163A2C 100%);
+      border: 3px solid #FFFFFF;
+      padding: 8px;
+    }
+
+    .card-back::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1.5px dashed rgba(233, 185, 73, 0.42);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .card-back svg {
+      width: 58%;
+      height: 58%;
+      opacity: 0.92;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    }
+
+    /* Crisp White Card Front */
+    .card-front {
+      background: var(--card-white);
+      border: 3px solid rgba(30, 77, 59, 0.12);
+      transform: rotateY(180deg);
+      padding: 6px 6px 5px;
+      justify-content: space-between;
+    }
+
+    .card-art {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 11px;
+      padding: 4px;
+      min-height: 0;
+    }
+
+    .card-art svg {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .card-label {
+      font-family: var(--font-display);
+      font-size: clamp(0.68rem, 2.2vw, 0.86rem);
+      font-weight: 600;
+      color: var(--forest);
+      text-align: center;
+      line-height: 1.1;
+      padding-top: 4px;
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Modals (Critter Album & Win Overlay) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 44, 34, 0.58);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: var(--bg-cream);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 2px solid rgba(30, 77, 59, 0.14);
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    /* Album Grid */
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 12px;
+    }
+
+    .album-item {
+      background: var(--card-white);
+      border-radius: var(--radius-md);
+      border: 1.5px solid rgba(30, 77, 59, 0.12);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .album-item.locked {
+      background: #EFECE3;
+      border-style: dashed;
+    }
+
+    .album-art {
+      width: 78px;
+      height: 78px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      margin-bottom: 6px;
+    }
+
+    .album-art svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .album-item.locked .album-art svg {
+      filter: brightness(0) opacity(0.22);
+    }
+
+    .album-name {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin: 0 0 4px;
+    }
+
+    .album-item.locked .album-name {
+      color: var(--ink-muted);
+    }
+
+    .album-fact {
+      font-size: 0.78rem;
+      line-height: 1.3;
+      color: var(--ink-muted);
+      margin: 0 0 8px;
+      flex: 1;
+    }
+
+    .album-speak-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: none;
+      background: var(--teal);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .album-speak-btn:hover {
+      background: #236772;
+    }
+
+    /* Win Modal */
+    .win-card {
+      max-width: 440px;
+      text-align: center;
+    }
+
+    .win-body {
+      padding: 24px 20px 22px;
+    }
+
+    .win-emoji-row {
+      font-size: 2rem;
+      letter-spacing: 4px;
+      margin-bottom: 10px;
+    }
+
+    .win-heading {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      color: var(--forest);
+      margin: 0 0 6px;
+    }
+
+    .win-sub {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin: 0 0 14px;
+    }
+
+    .best-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFF3D1;
+      color: #9C5A00;
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .win-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-secondary {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.14s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--forest);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(30, 77, 59, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--pine);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--rust);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(217, 107, 39, 0.28);
+    }
+
+    .btn-secondary:hover {
+      background: #C45D1E;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active, .btn-secondary:active {
+      transform: scale(0.96);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 24px;
+      padding-top: 12px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      width: 100%;
+    }
+
+    .footer a {
+      color: var(--forest);
+      text-decoration: underline;
+      text-decoration-color: rgba(30, 77, 59, 0.35);
+      text-underline-offset: 3px;
+      font-weight: 700;
+    }
+
+    .footer a:hover {
+      color: var(--rust);
+      text-decoration-color: var(--rust);
+    }
+  </style>
+</head>
+<body>
+  <!-- Lightweight Confetti Overlay -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="header">
+      <div class="eyebrow">NEW ENGLAND ANIMALS</div>
+      <h1 class="title">Critter Match</h1>
+    </header>
+
+    <!-- Icon-Only Controls Toolbar -->
+    <nav class="toolbar" aria-label="Game Controls">
+      <!-- Grid Size Toggle (Small 2x3, Medium 3x4, Large 4x5) -->
+      <div class="control-group" role="group" aria-label="Board Size">
+        <button class="icon-btn" data-size="small" title="Small Grid (6 cards)" aria-label="Small Grid (6 cards)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="3" y="5" width="5" height="6" rx="1.5"/>
+            <rect x="9.5" y="5" width="5" height="6" rx="1.5"/>
+            <rect x="16" y="5" width="5" height="6" rx="1.5"/>
+            <rect x="3" y="13" width="5" height="6" rx="1.5"/>
+            <rect x="9.5" y="13" width="5" height="6" rx="1.5"/>
+            <rect x="16" y="13" width="5" height="6" rx="1.5"/>
+          </svg>
+        </button>
+        <button class="icon-btn active" data-size="medium" title="Medium Grid (12 cards)" aria-label="Medium Grid (12 cards)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="2.5" y="4" width="3.8" height="4.5" rx="1"/>
+            <rect x="7.5" y="4" width="3.8" height="4.5" rx="1"/>
+            <rect x="12.5" y="4" width="3.8" height="4.5" rx="1"/>
+            <rect x="17.5" y="4" width="3.8" height="4.5" rx="1"/>
+            <rect x="2.5" y="9.8" width="3.8" height="4.5" rx="1"/>
+            <rect x="7.5" y="9.8" width="3.8" height="4.5" rx="1"/>
+            <rect x="12.5" y="9.8" width="3.8" height="4.5" rx="1"/>
+            <rect x="17.5" y="9.8" width="3.8" height="4.5" rx="1"/>
+            <rect x="2.5" y="15.6" width="3.8" height="4.5" rx="1"/>
+            <rect x="7.5" y="15.6" width="3.8" height="4.5" rx="1"/>
+            <rect x="12.5" y="15.6" width="3.8" height="4.5" rx="1"/>
+            <rect x="17.5" y="15.6" width="3.8" height="4.5" rx="1"/>
+          </svg>
+        </button>
+        <button class="icon-btn" data-size="large" title="Large Grid (20 cards)" aria-label="Large Grid (20 cards)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="2" y="3" width="3.1" height="3.6" rx="0.8"/>
+            <rect x="6.2" y="3" width="3.1" height="3.6" rx="0.8"/>
+            <rect x="10.4" y="3" width="3.1" height="3.6" rx="0.8"/>
+            <rect x="14.6" y="3" width="3.1" height="3.6" rx="0.8"/>
+            <rect x="18.8" y="3" width="3.1" height="3.6" rx="0.8"/>
+            <rect x="2" y="7.8" width="3.1" height="3.6" rx="0.8"/>
+            <rect x="6.2" y="7.8" width="3.1" height="3.6" rx="0.8"/>
+            <rect x="10.4" y="7.8" width="3.1" height="3.6" rx="0.8"/>
+            <rect x="14.6" y="7.8" width="3.1" height="3.6" rx="0.8"/>
+            <rect x="18.8" y="7.8" width="3.1" height="3.6" rx="0.8"/>
+            <rect x="2" y="12.6" width="3.1" height="3.6" rx="0.8"/>
+            <rect x="6.2" y="12.6" width="3.1" height="3.6" rx="0.8"/>
+            <rect x="10.4" y="12.6" width="3.1" height="3.6" rx="0.8"/>
+            <rect x="14.6" y="12.6" width="3.1" height="3.6" rx="0.8"/>
+            <rect x="18.8" y="12.6" width="3.1" height="3.6" rx="0.8"/>
+            <rect x="2" y="17.4" width="3.1" height="3.6" rx="0.8"/>
+            <rect x="6.2" y="17.4" width="3.1" height="3.6" rx="0.8"/>
+            <rect x="10.4" y="17.4" width="3.1" height="3.6" rx="0.8"/>
+            <rect x="14.6" y="17.4" width="3.1" height="3.6" rx="0.8"/>
+            <rect x="18.8" y="17.4" width="3.1" height="3.6" rx="0.8"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Habitat Deck Filter -->
+      <div class="control-group" role="group" aria-label="Habitat Filter">
+        <button class="icon-btn active-habitat" data-habitat="all" title="All New England" aria-label="All New England">
+          <!-- Maple Leaf Icon -->
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L9.8 7.2L6.2 6.2L7.5 10.5L3 11.8L6.5 14.8L5.5 18L11 16.8V22H13V16.8L18.5 18L17.5 14.8L21 11.8L16.5 10.5L17.8 6.2L14.2 7.2L12 2Z"/>
+          </svg>
+        </button>
+        <button class="icon-btn" data-habitat="woods" title="Woods Habitat" aria-label="Woods Habitat">
+          <!-- Pine Tree Icon -->
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L6 10H9.2L5 16H9.5L8.5 19H11V22H13V19H15.5L14.5 16H19L14.8 10H18L12 2Z"/>
+          </svg>
+        </button>
+        <button class="icon-btn" data-habitat="coast" title="Coast Habitat" aria-label="Coast Habitat">
+          <!-- Ocean Wave Icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 10c2-2 4-2 6 0s4 2 6 0 4-2 6 0 2 1 2 1"/>
+            <path d="M2 15.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0 2 1 2 1"/>
+          </svg>
+        </button>
+        <button class="icon-btn" data-habitat="pond" title="Pond & Yard Habitat" aria-label="Pond & Yard Habitat">
+          <!-- Lily Pad Icon -->
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3C6.8 3 2.5 7.1 2.5 12.2C2.5 17.3 6.8 21 12 21C17.2 21 21.5 17.3 21.5 12.2C21.5 11.4 21.4 10.7 21.2 10L13.5 12.5L18.5 5.8C16.8 4.1 14.5 3 12 3Z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Utility Buttons -->
+      <button id="hint-btn" class="icon-btn utility" title="Hint (Wiggle a matching pair)" aria-label="Hint">
+        <!-- Binoculars Icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="6.5" cy="15.5" r="3.5"/>
+          <circle cx="17.5" cy="15.5" r="3.5"/>
+          <path d="M10 15.5h4"/>
+          <path d="M4.2 12.8L6.8 6.5A2 2 0 0 1 8.6 5.3h1.4v7.2"/>
+          <path d="M19.8 12.8L17.2 6.5A2 2 0 0 0 15.4 5.3H14v7.2"/>
+        </svg>
+      </button>
+
+      <button id="sound-btn" class="icon-btn utility" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">
+        <!-- Speaker On Icon (swapped via JS) -->
+        <svg id="sound-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          <path d="M18.8 5.8a9 9 0 0 1 0 12.4"/>
+        </svg>
+        <svg id="sound-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/>
+          <line x1="22" y1="9" x2="16" y2="15"/>
+          <line x1="16" y1="9" x2="22" y2="15"/>
+        </svg>
+      </button>
+
+      <button id="album-btn" class="icon-btn utility album-btn" title="Open Critter Album" aria-label="Open Critter Album">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          <circle cx="12" cy="9.5" r="2.2" fill="currentColor" stroke="none"/>
+        </svg>
+        <span id="album-count" class="album-badge">0/16</span>
+      </button>
+
+      <button id="reset-btn" class="icon-btn utility" title="New Round / Shuffle" aria-label="New Round">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="23 4 23 10 17 10"/>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- No-Stress Stats Bar -->
+    <div class="stats-bar" aria-live="polite">
+      <div class="stat-pill">Moves: <strong id="moves-count">0</strong></div>
+      <div class="stat-pill">Best: <strong id="best-count">—</strong></div>
+    </div>
+
+    <!-- Non-Blocking Fact Banner -->
+    <section id="fact-banner" class="fact-banner" aria-live="polite">
+      <div id="fact-avatar" class="fact-avatar" aria-hidden="true"></div>
+      <div class="fact-text-wrap">
+        <h2 id="fact-title" class="fact-title">Flip two cards to find a match!</h2>
+        <p id="fact-body" class="fact-body">Every New England critter pair unlocks a fun nature fact.</p>
+      </div>
+      <button id="read-aloud-btn" class="speak-btn" title="Read Aloud" aria-label="Read fact aloud">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          <path d="M19 5a9 9 0 0 1 0 14"/>
+        </svg>
+      </button>
+    </section>
+
+    <!-- Card Grid -->
+    <main class="board-wrap">
+      <div id="game-board" class="board grid-medium" role="grid" aria-label="Memory matching cards"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      Built by Dianna Carney for <a href="https://newenglandanimals.substack.com/p/games" target="_blank" rel="noopener noreferrer">New England Animals</a>.
+    </footer>
+  </div>
+
+  <!-- Critter Album Modal -->
+  <div id="album-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="album-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="album-modal-title" class="modal-title">Critter Album <span id="album-modal-count" style="font-size:0.95rem; opacity:0.85;">(0/16)</span></h2>
+        <button id="close-album-btn" class="close-btn" aria-label="Close Critter Album">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="album-grid" class="album-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Win Celebration Modal -->
+  <div id="win-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="win-heading">
+    <div class="modal-card win-card">
+      <div class="modal-header">
+        <h2 class="modal-title">Round Complete!</h2>
+        <button id="close-win-btn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+      <div class="win-body">
+        <div id="win-emojis" class="win-emoji-row"></div>
+        <h3 id="win-heading" class="win-heading">You matched them all!</h3>
+        <p id="win-sub" class="win-sub">Finished in 8 moves</p>
+        <div id="win-best-badge" class="best-badge" style="display:none;">★ New Personal Best!</div>
+        <div class="win-actions">
+          <button id="share-btn" class="btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"/>
+              <circle cx="6" cy="12" r="3"/>
+              <circle cx="18" cy="19" r="3"/>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+            </svg>
+            <span id="share-btn-text">Share</span>
+          </button>
+          <button id="play-again-btn" class="btn-primary">Play Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. 16-SPECIES ROSTER WITH CUSTOM INLINE SVG ILLUSTRATIONS
+         ========================================================= */
+      const SPECIES = [
+        {
+          id: 'moose',
+          name: 'Moose',
+          habitat: 'woods',
+          emoji: '🫎',
+          bgTint: '#F2ECE1',
+          fact: 'Moose are great swimmers and can dive underwater to eat pond plants!',
+          svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Antlers -->
+            <path d="M36 38 C20 34 12 24 14 14 C18 20 23 19 24 13 C27 19 32 22 36 27 Z" fill="#C9A87C" stroke="#8C6D46" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M64 38 C80 34 88 24 86 14 C82 20 77 19 76 13 C73 19 68 22 64 27 Z" fill="#C9A87C" stroke="#8C6D46" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Ears -->
+            <ellipse cx="32" cy="40" rx="8" ry="4.5" transform="rotate(-20 32 40)" fill="#5A3A24"/>
+            <ellipse cx="68" cy="40" rx="8" ry="4.5" transform="rotate(20 68 40)" fill="#5A3A24"/>
+            <!-- Neck & Bell -->
+            <path d="M38 66 Q50 92 62 66 Z" fill="#4A2E1B"/>
+            <!-- Head -->
+            <ellipse cx="50" cy="50" rx="18" ry="20" fill="#5A3A24"/>
+            <!-- Big Snout -->
+            <ellipse cx="50" cy="63" rx="15" ry="12" fill="#734C32"/>
+            <!-- Nostrils -->
+            <ellipse cx="44" cy="64" rx="2.5" ry="1.8" fill="#3A2213"/>
+            <ellipse cx="56" cy="64" rx="2.5" ry="1.8" fill="#3A2213"/>
+            <!-- Smile -->
+            <path d="M44 70 Q50 74 56 70" fill="none" stroke="#3A2213" stroke-width="2" stroke-linecap="round"/>
+            <!-- Eyes -->
+            <circle cx="41" cy="47" r="3" fill="#1E140D"/>
+            <circle cx="59" cy="47" r="3" fill="#1E140D"/>
+            <circle cx="42" cy="46" r="1" fill="#FFF"/>
+            <circle cx="60" cy="46" r="1" fill="#FFF"/>
+          </svg>`
+        },
+        {
+          id: 'puffin',
+          name: 'Atlantic Puffin',
+          habitat: 'coast',
+          emoji: '🐧',
+          bgTint: '#E6F3F5',
+          fact: 'Puffins can carry a dozen tiny fish in their beaks at the same time!',
+          svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Feet -->
+            <path d="M38 82 L32 90 L44 90 Z" fill="#F26419"/>
+            <path d="M62 82 L56 90 L68 90 Z" fill="#F26419"/>
+            <!-- Body -->
+            <ellipse cx="50" cy="60" rx="24" ry="27" fill="#1E242B"/>
+            <!-- White Belly -->
+            <ellipse cx="50" cy="63" rx="15" ry="21" fill="#FFFFFF"/>
+            <!-- Head -->
+            <circle cx="50" cy="36" r="17" fill="#1E242B"/>
+            <!-- White Face Patch -->
+            <ellipse cx="53" cy="38" rx="12" ry="11" fill="#F4F6F8"/>
+            <!-- Colorful Beak -->
+            <path d="M61 32 L84 39 L61 46 Z" fill="#F26419"/>
+            <path d="M61 32 L69 34.5 L69 43.5 L61 46 Z" fill="#4A6FA5"/>
+            <line x1="72" y1="35.5" x2="72" y2="42.5" stroke="#FFD166" stroke-width="2.5"/>
+            <!-- Eye -->
+            <circle cx="52" cy="36" r="3.2" fill="#1E242B"/>
+            <circle cx="53" cy="35" r="1.1" fill="#FFF"/>
+          </svg>`
+        },
+        {
+          id: 'fox',
+          name: 'Red Fox',
+          habitat: 'woods',
+          emoji: '🦊',
+          bgTint: '#FDF0E6',
+          fact: 'Red foxes wrap their fluffy tails around their noses like blankets in winter!',
+          svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Fluffy Tail -->
+            <path d="M62 72 C84 72 90 50 76 42 C70 50 64 56 58 64 Z" fill="#E06522"/>
+            <path d="M76 42 C82 45 84 52 80 57 L71 50 Z" fill="#FFFFFF"/>
+            <!-- Ears -->
+            <polygon points="28,42 22,16 44,30" fill="#E06522"/>
+            <polygon points="29,37 26,22 39,31" fill="#2B211B"/>
+            <polygon points="72,42 78,16 56,30" fill="#E06522"/>
+            <polygon points="71,37 74,22 61,31" fill="#2B211B"/>
+            <!-- Head -->
+            <path d="M24 46 C24 30 76 30 76 46 C76 62 58 76 50 78 C42 76 24 62 24 46 Z" fill="#E06522"/>
+            <!-- White Cheeks -->
+            <path d="M24 50 C34 52 44 62 50 78 C38 74 26 62 24 50 Z" fill="#FFFFFF"/>
+            <path d="M76 50 C66 52 56 62 50 78 C62 74 74 62 76 50 Z" fill="#FFFFFF"/>
+            <!-- Eyes & Nose -->
+            <circle cx="39" cy="48" r="3.2" fill="#2B211B"/>
+            <circle cx="61" cy="48" r="3.2" fill="#2B211B"/>
+            <circle cx="40" cy="47" r="1.1" fill="#FFF"/>
+            <circle cx="62" cy="47" r="1.1" fill="#FFF"/>
+            <ellipse cx="50" cy="65" rx="4.5" ry="3.5" fill="#2B211B"/>
+          </svg>`
+        },
+        {
+          id: 'turtle',
+          name: 'Painted Turtle',
+          habitat: 'pond',
+          emoji: '🐢',
+          bgTint: '#E9F4EC',
+          fact: 'Painted turtles love to pile on top of each other to sunbathe on logs!',
+          svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Legs with red/yellow stripes -->
+            <ellipse cx="28" cy="70" rx="9" ry="6" fill="#2C3E35"/>
+            <ellipse cx="70" cy="70" rx="9" ry="6" fill="#2C3E35"/>
+            <line x1="24" y1="70" x2="32" y2="70" stroke="#E63946" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="66" y1="70" x2="74" y2="70" stroke="#E63946" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Head -->
+            <circle cx="80" cy="54" r="11" fill="#2C3E35"/>
+            <path d="M72 52 Q78 50 84 52" stroke="#FFD166" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <circle cx="83" cy="50" r="2.5" fill="#FFD166"/>
+            <circle cx="83.5" cy="50" r="1.3" fill="#111"/>
+            <!-- Shell -->
+            <path d="M16 66 C16 32 72 32 72 66 Z" fill="#26463B" stroke="#E63946" stroke-width="3.5"/>
+            <!-- Shell Pattern -->
+            <path d="M30 44 L44 38 L58 44 L54 58 L34 58 Z" fill="#3B6959" stroke="#1E362D" stroke-width="1.5"/>
+            <line x1="16" y1="66" x2="72" y2="66" stroke="#FFD166" stroke-width="3" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: 'chickadee',
+          name: 'Black-capped Chickadee',
+          habitat: 'pond',
+          emoji: '🐦',
+          bgTint: '#F4F1E8',
+          fact: 'Black-capped chickadees hide thousands of seeds and remember where they put them!',
+          svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Branch -->
+            <line x1="14" y1="80" x2="86" y2="76" stroke="#7F5539" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- Tail -->
+            <polygon points="28,60 12,72 18,76 34,66" fill="#6C757D"/>
+            <!-- Body -->
+            <ellipse cx="50" cy="58" rx="22" ry="18" fill="#E9DFC8"/>
+            <!-- Wing -->
+            <ellipse cx="44" cy="57" rx="14" ry="9" transform="rotate(-10 44 57)" fill="#8D99AE"/>
+            <!-- Head -->
+            <circle cx="62" cy="38" r="14" fill="#FFFFFF"/>
+            <!-- Black Cap -->
+            <path d="M48 36 C48 22 76 22 76 36 Z" fill="#1D1E22"/>
+            <!-- Black Bib -->
+            <path d="M58 46 Q66 56 72 45 Z" fill="#1D1E22"/>
+            <!-- Beak -->
+            <polygon points="75,38 86,41 75,44" fill="#2B2D42"/>
+            <!-- Eye -->
+            <circle cx="66" cy="36" r="2.6" fill="#1D1E22"/>
+            <circle cx="67" cy="35.2" r="0.9" fill="#FFF"/>
+          </svg>`
+        },
+        {
+          id: 'lobster',
+          name: 'American Lobster',
+          habitat: 'coast',
+          emoji: '🦞',
+          bgTint: '#FDECE8',
+          fact: 'Lobsters actually taste their food using tiny hairs on their legs and feet!',
+          svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Antennae -->
+            <path d="M45 34 Q30 14 16 14" fill="none" stroke="#C83E2B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M55 34 Q70 14 84 14" fill="none" stroke="#C83E2B" stroke-width="2" stroke-linecap="round"/>
+            <!-- Big Claws -->
+            <path d="M38 46 L24 34 C14 26 22 14 32 22 L36 30 Z" fill="#E64833" stroke="#B22D1C" stroke-width="1.5"/>
+            <path d="M62 46 L76 34 C86 26 78 14 68 22 L64 30 Z" fill="#E64833" stroke="#B22D1C" stroke-width="1.5"/>
+            <!-- Legs -->
+            <path d="M40 54 L24 58 M40 62 L24 68 M60 54 L76 58 M60 62 L76 68" stroke="#C83E2B" stroke-width="3" stroke-linecap="round"/>
+            <!-- Body & Tail -->
+            <ellipse cx="50" cy="52" rx="13" ry="18" fill="#E64833"/>
+            <ellipse cx="50" cy="70" rx="10" ry="7" fill="#D63B27"/>
+            <path d="M40 76 L34 88 L50 84 L66 88 L60 76 Z" fill="#E64833"/>
+            <!-- Eyes -->
+            <circle cx="44" cy="37" r="2.6" fill="#1D1E22"/>
+            <circle cx="56" cy="37" r="2.6" fill="#1D1E22"/>
+          </svg>`
+        },
+        {
+          id: 'seal',
+          name: 'Harbor Seal',
+          habitat: 'coast',
+          emoji: '🦭',
+          bgTint: '#E8F0F4',
+          fact: 'Harbor seals use their sensitive whiskers to feel fish swimming in dark water!',
+          svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Body -->
+            <ellipse cx="50" cy="64" rx="28" ry="20" fill="#8C9AA6"/>
+            <!-- Spots -->
+            <circle cx="34" cy="62" r="3" fill="#5D6B78"/>
+            <circle cx="64" cy="66" r="3.5" fill="#5D6B78"/>
+            <circle cx="44" cy="72" r="2.5" fill="#5D6B78"/>
+            <!-- Head -->
+            <circle cx="50" cy="40" r="19" fill="#9AA8B4"/>
+            <!-- Snout -->
+            <ellipse cx="50" cy="47" rx="10" ry="7" fill="#C4CFD8"/>
+            <ellipse cx="50" cy="44" rx="4" ry="2.8" fill="#2B3238"/>
+            <!-- Whiskers -->
+            <path d="M38 46 L22 43 M38 49 L22 51 M62 46 L78 43 M62 49 L78 51" stroke="#3D4852" stroke-width="1.6" stroke-linecap="round"/>
+            <!-- Big Dark Eyes -->
+            <circle cx="41" cy="37" r="4" fill="#1C2227"/>
+            <circle cx="59" cy="37" r="4" fill="#1C2227"/>
+            <circle cx="42.2" cy="35.8" r="1.4" fill="#FFF"/>
+            <circle cx="60.2" cy="35.8" r="1.4" fill="#FFF"/>
+          </svg>`
+        },
+        {
+          id: 'bear',
+          name: 'Black Bear',
+          habitat: 'woods',
+          emoji: '🐻',
+          bgTint: '#EFECE6',
+          fact: 'Black bears are amazing climbers and can zip right up tall pine trees!',
+          svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Rounded Ears -->
+            <circle cx="28" cy="28" r="10" fill="#25282A"/>
+            <circle cx="72" cy="28" r="10" fill="#25282A"/>
+            <circle cx="28" cy="28" r="5" fill="#4A4E52"/>
+            <circle cx="72" cy="28" r="5" fill="#4A4E52"/>
+            <!-- Head -->
+            <circle cx="50" cy="52" r="28" fill="#25282A"/>
+            <!-- Warm Tan Muzzle -->
+            <ellipse cx="50" cy="60" rx="14" ry="12" fill="#C99E72"/>
+            <!-- Nose & Smile -->
+            <ellipse cx="50" cy="56" rx="5.5" ry="4" fill="#181A1B"/>
+            <path d="M44 65 Q50 69 56 65" fill="none" stroke="#181A1B" stroke-width="2" stroke-linecap="round"/>
+            <!-- Eyes -->
+            <circle cx="38" cy="46" r="3.2" fill="#111"/>
+            <circle cx="62" cy="46" r="3.2" fill="#111"/>
+            <circle cx="39" cy="45" r="1.2" fill="#FFF"/>
+            <circle cx="63" cy="45" r="1.2" fill="#FFF"/>
+          </svg>`
+        },
+        {
+          id: 'beaver',
+          name: 'Beaver',
+          habitat: 'pond',
+          emoji: '🦫',
+          bgTint: '#F4EDE4',
+          fact: 'Beavers slap their flat tails loudly on the water to warn their family of danger!',
+          svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Flat Cross-Hatched Tail -->
+            <ellipse cx="76" cy="68" rx="15" ry="9" transform="rotate(-25 76 68)" fill="#4A443F"/>
+            <line x1="66" y1="72" x2="86" y2="64" stroke="#6E655E" stroke-width="1.5"/>
+            <line x1="72" y1="62" x2="80" y2="74" stroke="#6E655E" stroke-width="1.5"/>
+            <!-- Ears -->
+            <circle cx="32" cy="30" r="6" fill="#6F4528"/>
+            <circle cx="64" cy="30" r="6" fill="#6F4528"/>
+            <!-- Body/Head -->
+            <circle cx="48" cy="52" r="24" fill="#8C5835"/>
+            <!-- Cheeks -->
+            <ellipse cx="42" cy="57" rx="8" ry="6" fill="#B57B52"/>
+            <ellipse cx="54" cy="57" rx="8" ry="6" fill="#B57B52"/>
+            <!-- Buck Teeth -->
+            <rect x="44" y="61" width="4" height="8" rx="1" fill="#FFF8E7" stroke="#D4C5A9" stroke-width="0.8"/>
+            <rect x="48.5" y="61" width="4" height="8" rx="1" fill="#FFF8E7" stroke="#D4C5A9" stroke-width="0.8"/>
+            <!-- Nose & Eyes -->
+            <ellipse cx="48" cy="53" rx="4.5" ry="3.2" fill="#362012"/>
+            <circle cx="38" cy="44" r="3" fill="#1D120B"/>
+            <circle cx="58" cy="44" r="3" fill="#1D120B"/>
+            <circle cx="39" cy="43" r="1" fill="#FFF"/>
+            <circle cx="59" cy="43" r="1" fill="#FFF"/>
+          </svg>`
+        },
+        {
+          id: 'plover',
+          name: 'Piping Plover',
+          habitat: 'coast',
+          emoji: '🐦',
+          bgTint: '#F9F4E6',
+          fact: 'Piping plovers blend right into sandy beaches and run like tiny wind-up toys!',
+          svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Orange Legs -->
+            <line x1="44" y1="68" x2="40" y2="86" stroke="#F28430" stroke-width="3" stroke-linecap="round"/>
+            <line x1="56" y1="68" x2="62" y2="86" stroke="#F28430" stroke-width="3" stroke-linecap="round"/>
+            <!-- Body -->
+            <ellipse cx="48" cy="56" rx="22" ry="15" fill="#FFFFFF"/>
+            <path d="M26 54 C30 38 66 38 70 54 Z" fill="#D4C3A3"/>
+            <!-- Head -->
+            <circle cx="64" cy="38" r="12" fill="#FFFFFF"/>
+            <path d="M54 34 C58 24 72 24 74 34 Z" fill="#D4C3A3"/>
+            <!-- Black Forehead & Neck Band -->
+            <path d="M62 29 Q68 27 72 32" stroke="#1E1E1E" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M54 48 Q62 52 70 46" stroke="#1E1E1E" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+            <!-- Orange/Black Beak -->
+            <polygon points="75,36 85,39 75,42" fill="#F28430"/>
+            <polygon points="81,37.8 85,39 81,40.2" fill="#1E1E1E"/>
+            <!-- Eye -->
+            <circle cx="66" cy="36" r="2.8" fill="#1E1E1E"/>
+            <circle cx="67" cy="35.2" r="0.9" fill="#FFF"/>
+          </svg>`
+        },
+        {
+          id: 'horseshoe',
+          name: 'Horseshoe Crab',
+          habitat: 'coast',
+          emoji: '🦀',
+          bgTint: '#F1F2E6',
+          fact: 'Horseshoe crabs have been around longer than dinosaurs—over 400 million years!',
+          svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Long Tail Spine -->
+            <polygon points="48,68 52,68 50,94" fill="#6B6D43"/>
+            <!-- Segmented Abdomen -->
+            <polygon points="34,54 66,54 58,72 42,72" fill="#7C7F4D" stroke="#535531" stroke-width="1.5"/>
+            <!-- Olive Dome Shell -->
+            <path d="M20 56 C20 20 80 20 80 56 L66 56 L62 48 L38 48 L34 56 Z" fill="#8D9158" stroke="#535531" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Ridge & Eyes -->
+            <line x1="50" y1="28" x2="50" y2="54" stroke="#6B6D43" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="36" cy="38" rx="2.5" ry="4" fill="#3B3D22"/>
+            <ellipse cx="64" cy="38" rx="2.5" ry="4" fill="#3B3D22"/>
+          </svg>`
+        },
+        {
+          id: 'moth',
+          name: 'Luna Moth',
+          habitat: 'woods',
+          emoji: '🦋',
+          bgTint: '#EEF8EA',
+          fact: 'Luna moths have glowing green wings and only fly at night!',
+          svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Upper Wings -->
+            <path d="M50 42 C32 20 12 24 14 44 C16 56 36 56 50 50 Z" fill="#A7E87A" stroke="#6BBF59" stroke-width="1.5"/>
+            <path d="M50 42 C68 20 88 24 86 44 C84 56 64 56 50 50 Z" fill="#A7E87A" stroke="#6BBF59" stroke-width="1.5"/>
+            <!-- Lower Wings + Long Tails -->
+            <path d="M50 50 C34 54 24 64 28 74 C32 80 34 86 30 92 C38 88 42 78 48 64 Z" fill="#95DF67" stroke="#6BBF59" stroke-width="1.5"/>
+            <path d="M50 50 C66 54 76 64 72 74 C68 80 66 86 70 92 C62 88 58 78 52 64 Z" fill="#95DF67" stroke="#6BBF59" stroke-width="1.5"/>
+            <!-- Eyespots -->
+            <circle cx="30" cy="41" r="4.5" fill="#F4E285" stroke="#8E5572" stroke-width="1.5"/>
+            <circle cx="70" cy="41" r="4.5" fill="#F4E285" stroke="#8E5572" stroke-width="1.5"/>
+            <!-- Body & Feathery Antennae -->
+            <ellipse cx="50" cy="50" rx="5" ry="15" fill="#FAF7EE"/>
+            <path d="M48 36 Q42 26 38 24 M52 36 Q58 26 62 24" stroke="#D9A05B" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: 'chipmunk',
+          name: 'Eastern Chipmunk',
+          habitat: 'pond',
+          emoji: '🐿️',
+          bgTint: '#F8EFE6',
+          fact: 'Chipmunks can stuff stretchy cheek pouches to carry dozens of acorns at once!',
+          svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ears -->
+            <ellipse cx="32" cy="28" rx="6" ry="9" fill="#B5653B"/>
+            <ellipse cx="68" cy="28" rx="6" ry="9" fill="#B5653B"/>
+            <!-- Head -->
+            <circle cx="50" cy="48" r="22" fill="#C47447"/>
+            <!-- Chubby Cheeks -->
+            <circle cx="33" cy="56" r="11" fill="#E3A882"/>
+            <circle cx="67" cy="56" r="11" fill="#E3A882"/>
+            <!-- Bold Stripes -->
+            <path d="M50 26 L50 38" stroke="#3D2214" stroke-width="4" stroke-linecap="round"/>
+            <path d="M36 32 Q30 42 32 48" stroke="#FFF" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M64 32 Q70 42 68 48" stroke="#FFF" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- Eyes & Nose -->
+            <circle cx="40" cy="45" r="3.4" fill="#1E120A"/>
+            <circle cx="60" cy="45" r="3.4" fill="#1E120A"/>
+            <circle cx="41" cy="44" r="1.2" fill="#FFF"/>
+            <circle cx="61" cy="44" r="1.2" fill="#FFF"/>
+            <ellipse cx="50" cy="54" rx="4" ry="3" fill="#3D2214"/>
+          </svg>`
+        },
+        {
+          id: 'owl',
+          name: 'Barred Owl',
+          habitat: 'woods',
+          emoji: '🦉',
+          bgTint: '#F2EFEA',
+          fact: 'Barred owls have a famous call that sounds like "Who cooks for you?"',
+          svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Body -->
+            <ellipse cx="50" cy="56" rx="26" ry="32" fill="#7D624C"/>
+            <!-- Striped Belly -->
+            <ellipse cx="50" cy="68" rx="16" ry="16" fill="#F2E8DA"/>
+            <path d="M38 64 H62 M36 70 H64 M40 76 H60" stroke="#7D624C" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Facial Discs -->
+            <circle cx="40" cy="42" r="12" fill="#EAE0D2" stroke="#5C4736" stroke-width="1.5"/>
+            <circle cx="60" cy="42" r="12" fill="#EAE0D2" stroke="#5C4736" stroke-width="1.5"/>
+            <!-- Big Dark Soulful Eyes -->
+            <circle cx="40" cy="42" r="5.5" fill="#1B1612"/>
+            <circle cx="60" cy="42" r="5.5" fill="#1B1612"/>
+            <circle cx="41.8" cy="40.2" r="1.8" fill="#FFF"/>
+            <circle cx="61.8" cy="40.2" r="1.8" fill="#FFF"/>
+            <!-- Yellow Beak -->
+            <polygon points="46,47 54,47 50,55" fill="#E9B949"/>
+          </svg>`
+        },
+        {
+          id: 'bullfrog',
+          name: 'American Bullfrog',
+          habitat: 'pond',
+          emoji: '🐸',
+          bgTint: '#E9F6E8',
+          fact: 'Bullfrogs have a deep, booming call that can be heard a quarter-mile away!',
+          svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Eye Bumps -->
+            <circle cx="34" cy="34" r="11" fill="#4D9E3F"/>
+            <circle cx="66" cy="34" r="11" fill="#4D9E3F"/>
+            <!-- Head/Body -->
+            <ellipse cx="50" cy="56" rx="32" ry="23" fill="#5CB84B"/>
+            <!-- Cream Throat -->
+            <ellipse cx="50" cy="66" rx="20" ry="10" fill="#E9F2C9"/>
+            <!-- Big Eardrum Circles (Tympana) -->
+            <circle cx="28" cy="52" r="6" fill="#3B7D30" stroke="#2D6124" stroke-width="1.5"/>
+            <circle cx="72" cy="52" r="6" fill="#3B7D30" stroke="#2D6124" stroke-width="1.5"/>
+            <!-- Golden Eyes -->
+            <circle cx="34" cy="34" r="6.5" fill="#F4C430"/>
+            <circle cx="66" cy="34" r="6.5" fill="#F4C430"/>
+            <ellipse cx="34" cy="34" rx="4" ry="2.2" fill="#181C16"/>
+            <ellipse cx="66" cy="34" rx="4" ry="2.2" fill="#181C16"/>
+            <!-- Wide Smile -->
+            <path d="M32 58 Q50 66 68 58" fill="none" stroke="#2D6124" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: 'whale',
+          name: 'Right Whale',
+          habitat: 'coast',
+          emoji: '🐋',
+          bgTint: '#E6EFF6',
+          fact: 'Scientists identify North Atlantic right whales by the unique white patches on their heads!',
+          svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- V-Shaped Spout -->
+            <path d="M40 34 Q36 20 26 16 M42 34 Q46 20 56 16" fill="none" stroke="#7EC4CF" stroke-width="3" stroke-linecap="round"/>
+            <!-- Tail Fluke -->
+            <path d="M74 56 L88 42 C90 48 86 56 80 60 C86 64 90 72 88 76 L74 64 Z" fill="#1B365D"/>
+            <!-- Whale Body -->
+            <path d="M14 58 C14 34 62 34 78 58 C78 72 56 78 36 78 C22 78 14 70 14 58 Z" fill="#1B365D"/>
+            <!-- Arched Mouth -->
+            <path d="M14 62 Q28 50 42 64" fill="none" stroke="#A7C4DC" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Distinctive White Callosity Patches -->
+            <ellipse cx="24" cy="46" rx="5.5" ry="3" transform="rotate(-20 24 46)" fill="#F4F1EA"/>
+            <circle cx="33" cy="42" r="2.5" fill="#F4F1EA"/>
+            <circle cx="19" cy="52" r="2.2" fill="#F4F1EA"/>
+            <!-- Eye -->
+            <circle cx="36" cy="56" r="2.3" fill="#FFFFFF"/>
+            <circle cx="36" cy="56" r="1.2" fill="#0B172A"/>
+          </svg>`
+        }
+      ];
+
+      /* Cozy Pine-Sprig Card Back SVG */
+      const CARD_BACK_SVG = `
+        <svg viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M40 84 L40 20" stroke="#E9B949" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M40 26 L28 18 M40 26 L52 18 M40 38 L22 26 M40 38 L58 26 M40 52 L20 38 M40 52 L60 38 M40 66 L24 54 M40 66 L56 54" stroke="#A3D9B1" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="40" cy="14" r="3" fill="#E9B949"/>
+          <circle cx="40" cy="88" r="2.5" fill="#E9B949" opacity="0.7"/>
+        </svg>`;
+
+      /* =========================================================
+         2. STATE & STORAGE
+         ========================================================= */
+      const STORAGE_KEYS = {
+        best: 'critterMatch_bestMoves_v1',
+        album: 'critterMatch_discovered_v1',
+        muted: 'critterMatch_muted_v1'
+      };
+
+      const GRID_CONFIG = {
+        small: { pairs: 3, cards: 6, className: 'grid-small' },
+        medium: { pairs: 6, cards: 12, className: 'grid-medium' },
+        large: { pairs: 10, cards: 20, className: 'grid-large' }
+      };
+
+      let state = {
+        size: 'medium',
+        habitat: 'all',
+        deck: [],
+        flippedCards: [],
+        matchedPairs: 0,
+        moves: 0,
+        isLocked: false,
+        muted: false,
+        lastFactSpecies: null,
+        bestMoves: {},
+        discoveredIds: new Set()
+      };
+
+      function loadStorage() {
+        try {
+          const savedBest = localStorage.getItem(STORAGE_KEYS.best);
+          if (savedBest) state.bestMoves = JSON.parse(savedBest) || {};
+
+          const savedAlbum = localStorage.getItem(STORAGE_KEYS.album);
+          if (savedAlbum) {
+            const arr = JSON.parse(savedAlbum);
+            if (Array.isArray(arr)) state.discoveredIds = new Set(arr);
+          }
+
+          const savedMuted = localStorage.getItem(STORAGE_KEYS.muted);
+          state.muted = savedMuted === 'true';
+        } catch (err) {
+          // Graceful fallback if localStorage is unavailable
+        }
+      }
+
+      function saveStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.best, JSON.stringify(state.bestMoves));
+          localStorage.setItem(STORAGE_KEYS.album, JSON.stringify(Array.from(state.discoveredIds)));
+          localStorage.setItem(STORAGE_KEYS.muted, String(state.muted));
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+      }
+
+      /* =========================================================
+         3. SYNTHESIZED WEB AUDIO API SOUND EFFECTS
+         ========================================================= */
+      let audioCtx = null;
+
+      function getAudioContext() {
+        if (state.muted) return null;
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playFlipSound() {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.exponentialRampToValueAtTime(520, now + 0.06);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.08);
+      }
+
+      function playMatchSound() {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = [523.25, 659.25]; // C5 -> E5 cheerful marimba chime
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+          gain.gain.linearRampToValueAtTime(0.16, now + idx * 0.09 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.09);
+          osc.stop(now + idx * 0.09 + 0.3);
+        });
+      }
+
+      function playMismatchSound() {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.exponentialRampToValueAtTime(175, now + 0.14);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.17);
+      }
+
+      function playWinFanfare() {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          const start = now + idx * 0.1;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.15, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.42);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.45);
+        });
+      }
+
+      /* =========================================================
+         4. WEB SPEECH API (READ ALOUD)
+         ========================================================= */
+      function speakText(text, btnEl) {
+        if (!('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.rate = 0.96;
+          utter.pitch = 1.05;
+          if (btnEl) {
+            btnEl.classList.add('speaking');
+            utter.onend = () => btnEl.classList.remove('speaking');
+            utter.onerror = () => btnEl.classList.remove('speaking');
+          }
+          window.speechSynthesis.speak(utter);
+        } catch (err) {
+          if (btnEl) btnEl.classList.remove('speaking');
+        }
+      }
+
+      /* =========================================================
+         5. DOM REFERENCES
+         ========================================================= */
+      const boardEl = document.getElementById('game-board');
+      const movesEl = document.getElementById('moves-count');
+      const bestEl = document.getElementById('best-count');
+      const albumCountEl = document.getElementById('album-count');
+      const albumModalCountEl = document.getElementById('album-modal-count');
+      const factBannerEl = document.getElementById('fact-banner');
+      const factAvatarEl = document.getElementById('fact-avatar');
+      const factTitleEl = document.getElementById('fact-title');
+      const factBodyEl = document.getElementById('fact-body');
+      const readAloudBtn = document.getElementById('read-aloud-btn');
+      const soundBtn = document.getElementById('sound-btn');
+      const soundIconOn = document.getElementById('sound-icon-on');
+      const soundIconOff = document.getElementById('sound-icon-off');
+      const hintBtn = document.getElementById('hint-btn');
+      const resetBtn = document.getElementById('reset-btn');
+      const albumBtn = document.getElementById('album-btn');
+      const albumModal = document.getElementById('album-modal');
+      const closeAlbumBtn = document.getElementById('close-album-btn');
+      const albumGridEl = document.getElementById('album-grid');
+      const winModal = document.getElementById('win-modal');
+      const closeWinBtn = document.getElementById('close-win-btn');
+      const winEmojisEl = document.getElementById('win-emojis');
+      const winSubEl = document.getElementById('win-sub');
+      const winBestBadgeEl = document.getElementById('win-best-badge');
+      const shareBtn = document.getElementById('share-btn');
+      const shareBtnText = document.getElementById('share-btn-text');
+      const playAgainBtn = document.getElementById('play-again-btn');
+
+      /* =========================================================
+         6. GAME LOGIC
+         ========================================================= */
+      function shuffle(array) {
+        const arr = array.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function pickSpeciesForRound(pairCount, habitat) {
+        let selected = [];
+        if (habitat === 'all') {
+          selected = shuffle(SPECIES).slice(0, pairCount);
+        } else {
+          const inHabitat = shuffle(SPECIES.filter(s => s.habitat === habitat));
+          const others = shuffle(SPECIES.filter(s => s.habitat !== habitat));
+          selected = inHabitat.concat(others).slice(0, pairCount);
+        }
+        return selected;
+      }
+
+      function updateStatsUI() {
+        movesEl.textContent = state.moves;
+        const best = state.bestMoves[state.size];
+        bestEl.textContent = best !== undefined ? best : '—';
+        albumCountEl.textContent = `${state.discoveredIds.size}/${SPECIES.length}`;
+        albumModalCountEl.textContent = `(${state.discoveredIds.size}/${SPECIES.length})`;
+      }
+
+      function updateSoundUI() {
+        soundIconOn.style.display = state.muted ? 'none' : 'block';
+        soundIconOff.style.display = state.muted ? 'block' : 'none';
+        soundBtn.classList.toggle('muted', state.muted);
+      }
+
+      function setFactBanner(species) {
+        state.lastFactSpecies = species;
+        if (!species) {
+          factAvatarEl.innerHTML = CARD_BACK_SVG;
+          factAvatarEl.style.background = '#1E4D3B';
+          factTitleEl.textContent = 'Flip two cards to find a match!';
+          factBodyEl.textContent = 'Every New England critter pair unlocks a fun nature fact.';
+          factBannerEl.classList.remove('highlight');
+          return;
+        }
+        factAvatarEl.innerHTML = species.svg;
+        factAvatarEl.style.background = species.bgTint;
+        factTitleEl.textContent = species.name;
+        factBodyEl.textContent = species.fact;
+        factBannerEl.classList.remove('highlight');
+        void factBannerEl.offsetWidth; // restart animation
+        factBannerEl.classList.add('highlight');
+      }
+
+      function startNewRound() {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        winModal.classList.remove('open');
+
+        const cfg = GRID_CONFIG[state.size];
+        const chosen = pickSpeciesForRound(cfg.pairs, state.habitat);
+
+        // Create pairs and shuffle
+        const deck = [];
+        chosen.forEach(sp => {
+          deck.push({ uid: `${sp.id}-a`, species: sp, matched: false });
+          deck.push({ uid: `${sp.id}-b`, species: sp, matched: false });
+        });
+
+        state.deck = shuffle(deck);
+        state.flippedCards = [];
+        state.matchedPairs = 0;
+        state.moves = 0;
+        state.isLocked = false;
+
+        boardEl.className = `board ${cfg.className}`;
+        renderBoard();
+        updateStatsUI();
+        setFactBanner(null);
+      }
+
+      function renderBoard() {
+        boardEl.innerHTML = '';
+        state.deck.forEach((cardObj, index) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'card';
+          btn.dataset.index = index;
+          btn.setAttribute('aria-label', 'Face-down card');
+
+          btn.innerHTML = `
+            <div class="card-inner">
+              <div class="card-face card-back">
+                ${CARD_BACK_SVG}
+              </div>
+              <div class="card-face card-front">
+                <div class="card-art" style="background:${cardObj.species.bgTint}">
+                  ${cardObj.species.svg}
+                </div>
+                <div class="card-label">${cardObj.species.name}</div>
+              </div>
+            </div>
+          `;
+
+          btn.addEventListener('click', () => handleCardTap(index, btn));
+          boardEl.appendChild(btn);
+        });
+      }
+
+      function handleCardTap(index, cardEl) {
+        if (state.isLocked) return;
+        const cardObj = state.deck[index];
+        if (!cardObj || cardObj.matched) return;
+        if (state.flippedCards.some(item => item.index === index)) return;
+
+        // Flip card face-up
+        playFlipSound();
+        cardEl.classList.add('flipped');
+        cardEl.setAttribute('aria-label', cardObj.species.name);
+        state.flippedCards.push({ index, cardEl, cardObj });
+
+        if (state.flippedCards.length === 2) {
+          state.moves += 1;
+          updateStatsUI();
+          checkMatch();
+        }
+      }
+
+      function checkMatch() {
+        const [first, second] = state.flippedCards;
+        const isMatch = first.cardObj.species.id === second.cardObj.species.id;
+
+        if (isMatch) {
+          first.cardObj.matched = true;
+          second.cardObj.matched = true;
+          first.cardEl.classList.add('matched');
+          second.cardEl.classList.add('matched');
+          state.flippedCards = [];
+          state.matchedPairs += 1;
+
+          // Record discovery in Critter Album
+          const species = first.cardObj.species;
+          state.discoveredIds.add(species.id);
+          saveStorage();
+          updateStatsUI();
+
+          // Audio & Non-blocking Fact Banner
+          playMatchSound();
+          setFactBanner(species);
+
+          // Check for win
+          const totalPairs = GRID_CONFIG[state.size].pairs;
+          if (state.matchedPairs === totalPairs) {
+            handleWin();
+          }
+        } else {
+          // Touch-safe 750ms tap lock
+          state.isLocked = true;
+          setTimeout(() => playMismatchSound(), 180);
+          setTimeout(() => {
+            first.cardEl.classList.remove('flipped');
+            second.cardEl.classList.remove('flipped');
+            first.cardEl.setAttribute('aria-label', 'Face-down card');
+            second.cardEl.setAttribute('aria-label', 'Face-down card');
+            state.flippedCards = [];
+            state.isLocked = false;
+          }, 750);
+        }
+      }
+
+      function triggerHint() {
+        if (state.isLocked) return;
+        const unmatched = [];
+        state.deck.forEach((c, idx) => {
+          if (!c.matched) unmatched.push({ idx, id: c.species.id });
+        });
+        if (unmatched.length < 2) return;
+
+        // Find a pair
+        const map = {};
+        let pairIndices = null;
+        for (const item of unmatched) {
+          if (map[item.id] !== undefined) {
+            pairIndices = [map[item.id], item.idx];
+            break;
+          }
+          map[item.id] = item.idx;
+        }
+
+        if (pairIndices) {
+          pairIndices.forEach(idx => {
+            const el = boardEl.querySelector(`.card[data-index="${idx}"]`);
+            if (el) {
+              el.classList.remove('hint-wiggle');
+              void el.offsetWidth;
+              el.classList.add('hint-wiggle');
+              setTimeout(() => el.classList.remove('hint-wiggle'), 950);
+            }
+          });
+        }
+      }
+
+      function handleWin() {
+        const prevBest = state.bestMoves[state.size];
+        let isNewBest = false;
+        if (prevBest === undefined || state.moves < prevBest) {
+          state.bestMoves[state.size] = state.moves;
+          isNewBest = true;
+          saveStorage();
+          updateStatsUI();
+        }
+
+        // Collect unique emojis from this round
+        const seen = new Set();
+        const roundEmojis = [];
+        state.deck.forEach(c => {
+          if (!seen.has(c.species.id)) {
+            seen.add(c.species.id);
+            roundEmojis.push(c.species.emoji);
+          }
+        });
+
+        winEmojisEl.textContent = roundEmojis.slice(0, 6).join(' ');
+        winSubEl.textContent = `Finished in ${state.moves} moves!`;
+        winBestBadgeEl.style.display = isNewBest ? 'inline-flex' : 'none';
+        shareBtnText.textContent = 'Share';
+
+        setTimeout(() => {
+          playWinFanfare();
+          launchConfetti();
+          winModal.classList.add('open');
+        }, 480);
+      }
+
+      /* =========================================================
+         7. WORDLE-STYLE SHARE (iFrame & Clipboard Safe)
+         ========================================================= */
+      function copyShareSummary() {
+        const cfg = GRID_CONFIG[state.size];
+        const seen = new Set();
+        const emojis = [];
+        state.deck.forEach(c => {
+          if (!seen.has(c.species.id)) {
+            seen.add(c.species.id);
+            emojis.push(c.species.emoji);
+          }
+        });
+
+        const summary = `🌲 Critter Match (${cfg.cards} cards) — ${state.moves} moves! ${emojis.join('')}\nPlay at https://newenglandanimals.substack.com/p/games`;
+
+        const textarea = document.createElement('textarea');
+        textarea.value = summary;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          shareBtnText.textContent = 'Copied!';
+        } catch (err) {
+          shareBtnText.textContent = 'Copied!';
+        }
+        document.body.removeChild(textarea);
+
+        setTimeout(() => {
+          shareBtnText.textContent = 'Share';
+        }, 2200);
+      }
+
+      /* =========================================================
+         8. CRITTER ALBUM MODAL
+         ========================================================= */
+      function renderAlbum() {
+        albumGridEl.innerHTML = '';
+        SPECIES.forEach(sp => {
+          const discovered = state.discoveredIds.has(sp.id);
+          const item = document.createElement('div');
+          item.className = `album-item ${discovered ? '' : 'locked'}`;
+
+          item.innerHTML = `
+            <div class="album-art" style="background:${discovered ? sp.bgTint : '#E2DDD0'}">
+              ${sp.svg}
+            </div>
+            <h3 class="album-name">${discovered ? sp.name : '???'}</h3>
+            <p class="album-fact">${discovered ? sp.fact : 'Match to discover!'}</p>
+          `;
+
+          if (discovered) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'album-speak-btn';
+            btn.title = `Read ${sp.name} fact aloud`;
+            btn.setAttribute('aria-label', `Read ${sp.name} fact aloud`);
+            btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>`;
+            btn.addEventListener('click', () => speakText(`${sp.name}. ${sp.fact}`, btn));
+            item.appendChild(btn);
+          }
+
+          albumGridEl.appendChild(item);
+        });
+      }
+
+      /* =========================================================
+         9. LIGHTWEIGHT RESPONSIVE CONFETTI
+         ========================================================= */
+      const confettiCanvas = document.getElementById('confetti-canvas');
+      const confettiCtx = confettiCanvas.getContext('2d');
+      let confettiParticles = [];
+      let confettiFrame = null;
+
+      function resizeConfetti() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeConfetti);
+      resizeConfetti();
+
+      function launchConfetti() {
+        const colors = ['#1E4D3B', '#2D6A4F', '#D96B27', '#E9B949', '#2A7B88', '#F4A261'];
+        confettiParticles = [];
+        for (let i = 0; i < 85; i++) {
+          confettiParticles.push({
+            x: Math.random() * confettiCanvas.width,
+            y: -20 - Math.random() * 140,
+            w: 7 + Math.random() * 6,
+            h: 5 + Math.random() * 5,
+            vx: (Math.random() - 0.5) * 3.5,
+            vy: 2.8 + Math.random() * 3.8,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.2,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+        if (confettiFrame) cancelAnimationFrame(confettiFrame);
+        animateConfetti();
+      }
+
+      function animateConfetti() {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        let alive = false;
+        confettiParticles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          if (p.y < confettiCanvas.height + 20) alive = true;
+          confettiCtx.save();
+          confettiCtx.translate(p.x, p.y);
+          confettiCtx.rotate(p.rot);
+          confettiCtx.fillStyle = p.color;
+          confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          confettiCtx.restore();
+        });
+        if (alive) {
+          confettiFrame = requestAnimationFrame(animateConfetti);
+        } else {
+          confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+      }
+
+      /* =========================================================
+         10. EVENT LISTENERS & INITIALIZATION
+         ========================================================= */
+      document.querySelectorAll('[data-size]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const newSize = btn.dataset.size;
+          if (newSize === state.size) return;
+          state.size = newSize;
+          document.querySelectorAll('[data-size]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          startNewRound();
+        });
+      });
+
+      document.querySelectorAll('[data-habitat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const newHabitat = btn.dataset.habitat;
+          if (newHabitat === state.habitat) return;
+          state.habitat = newHabitat;
+          document.querySelectorAll('[data-habitat]').forEach(b => b.classList.remove('active-habitat'));
+          btn.classList.add('active-habitat');
+          startNewRound();
+        });
+      });
+
+      hintBtn.addEventListener('click', triggerHint);
+      resetBtn.addEventListener('click', startNewRound);
+
+      soundBtn.addEventListener('click', () => {
+        state.muted = !state.muted;
+        saveStorage();
+        updateSoundUI();
+      });
+
+      readAloudBtn.addEventListener('click', () => {
+        if (state.lastFactSpecies) {
+          speakText(`${state.lastFactSpecies.name}. ${state.lastFactSpecies.fact}`, readAloudBtn);
+        } else {
+          speakText('Flip two cards to find a match! Every New England critter pair unlocks a fun nature fact.', readAloudBtn);
+        }
+      });
+
+      albumBtn.addEventListener('click', () => {
+        renderAlbum();
+        albumModal.classList.add('open');
+      });
+
+      closeAlbumBtn.addEventListener('click', () => albumModal.classList.remove('open'));
+      albumModal.addEventListener('click', (e) => {
+        if (e.target === albumModal) albumModal.classList.remove('open');
+      });
+
+      closeWinBtn.addEventListener('click', () => winModal.classList.remove('open'));
+      winModal.addEventListener('click', (e) => {
+        if (e.target === winModal) winModal.classList.remove('open');
+      });
+
+      playAgainBtn.addEventListener('click', startNewRound);
+      shareBtn.addEventListener('click', copyShareSummary);
+
+      // Boot up
+      window.onload = function () {
+        loadStorage();
+        updateSoundUI();
+        startNewRound();
+      };
+    })();
+  </script>
+</body>
+</html>
